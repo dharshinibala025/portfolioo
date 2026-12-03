@@ -7,43 +7,9 @@ import {
   useMotionValueEvent,
   AnimatePresence,
 } from 'framer-motion';
-import { ArrowRight, Sparkles, Code2, Cpu, Brain, Layers } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
-// Areas of Interest Data (Section 4)
-const areasOfInterest = [
-  {
-    id: '01',
-    title: 'Artificial Intelligence',
-    description: 'Understanding intelligent systems and exploring practical AI applications.',
-    icon: Brain,
-    tag: 'Intelligence Systems',
-  },
-  {
-    id: '02',
-    title: 'Machine Learning',
-    description: 'Learning algorithms, concepts, and how machines identify patterns from data.',
-    icon: Cpu,
-    tag: 'Data & Patterns',
-  },
-  {
-    id: '03',
-    title: 'Generative AI & Prompt Engineering',
-    description:
-      'Experimenting with generative AI tools and learning how effective prompting can create useful solutions.',
-    icon: Sparkles,
-    tag: 'Modern Workflows',
-  },
-  {
-    id: '04',
-    title: 'Full-Stack Development',
-    description:
-      'Building complete web applications while exploring frontend, backend, and database technologies.',
-    icon: Code2,
-    tag: 'End-to-End Craft',
-  },
-];
-
-// Currently Learning Stages (Section 5)
+// Currently Learning Stages (Section 2)
 const learningStages = [
   {
     index: '01',
@@ -96,17 +62,6 @@ const About = () => {
     );
     setActiveStage(stageIndex);
   });
-
-  // Smooth scroll handler for transition to skills
-  const handleScrollToSkills = (e) => {
-    e.preventDefault();
-    const skillsSection = document.getElementById('skills');
-    if (skillsSection) {
-      skillsSection.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.location.hash = '#skills';
-    }
-  };
 
   // Standard subtle reveal animation preset
   const fadeInUp = {
@@ -195,67 +150,7 @@ const About = () => {
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#ECE7DE] to-transparent" />
 
         {/* =================================================================== */}
-        {/* 2. MY AREAS OF INTEREST                                            */}
-        {/* =================================================================== */}
-        <section className="py-8 sm:py-12">
-          <div className="space-y-10 text-left">
-            <motion.div {...fadeInUp} className="space-y-2 max-w-2xl">
-              <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9A7B4F]">
-                02 — AREAS OF PASSION
-              </span>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#171717]">
-                Technology That Inspires Me.
-              </h2>
-              <p className="text-sm sm:text-base text-[#6B6B6B]">
-                The technical domains driving my daily curiosity, ongoing study, and practical projects.
-              </p>
-            </motion.div>
-
-            {/* Editorial Row-Based Layout */}
-            <div className="divide-y divide-[#ECE7DE] border-y border-[#ECE7DE]">
-              {areasOfInterest.map((interest, index) => (
-                <motion.div
-                  key={interest.id}
-                  initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="group py-6 sm:py-8 transition-colors duration-300 hover:bg-white/70 px-2 sm:px-4 rounded-xl"
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-                    <div className="md:col-span-3 flex items-center gap-3">
-                      <span className="font-sans text-xs font-semibold tracking-[0.2em] text-[#9A7B4F]">
-                        {interest.id}
-                      </span>
-                      <span className="h-[1px] w-5 bg-[#ECE7DE] group-hover:bg-[#9A7B4F] transition-colors duration-300" />
-                      <span className="text-[11px] font-medium tracking-wider uppercase text-[#6B6B6B] group-hover:text-[#9A7B4F] transition-colors duration-300">
-                        {interest.tag}
-                      </span>
-                    </div>
-
-                    <div className="md:col-span-5">
-                      <h3 className="font-serif-display text-xl sm:text-2xl font-bold text-[#171717] group-hover:text-[#9A7B4F] transition-colors duration-300">
-                        {interest.title}
-                      </h3>
-                    </div>
-
-                    <div className="md:col-span-4">
-                      <p className="text-sm sm:text-base text-[#6B6B6B] leading-relaxed group-hover:text-[#3A3A3A] transition-colors duration-300">
-                        {interest.description}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Subtle Section Divider */}
-        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#ECE7DE] to-transparent" />
-
-        {/* =================================================================== */}
-        {/* 3. WHAT I'M CURRENTLY LEARNING (SCROLL-DRIVEN PINNED STORYTELLING)   */}
+        {/* 2. WHAT I'M CURRENTLY LEARNING (SCROLL-DRIVEN PINNED STORYTELLING)   */}
         {/* =================================================================== */}
         <section
           ref={pinnedSectionRef}
@@ -270,7 +165,7 @@ const About = () => {
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9A7B4F] font-sans">
-                      03 — ACTIVE FOCUS
+                      02 — ACTIVE FOCUS
                     </span>
                     <div className="h-[1px] w-10 bg-[#9A7B4F]/60" />
                   </div>
@@ -375,90 +270,6 @@ const About = () => {
 
             </div>
           </div>
-        </section>
-
-        {/* Subtle Section Divider */}
-        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#ECE7DE] to-transparent" />
-
-        {/* =================================================================== */}
-        {/* 4. BEYOND THE CODE – MY APPROACH                                    */}
-        {/* =================================================================== */}
-        <section className="py-12 sm:py-16 relative overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#9A7B4F]/5 rounded-full blur-3xl pointer-events-none" />
-
-          <motion.div {...fadeInUp} className="relative max-w-3xl mx-auto text-center space-y-6 px-4">
-            <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9A7B4F]">
-              MY PHILOSOPHY
-            </span>
-
-            <blockquote className="font-serif-display text-2xl sm:text-3xl lg:text-4xl font-medium text-[#171717] leading-[1.3] tracking-tight">
-              “I believe progress comes from{' '}
-              <span className="text-[#9A7B4F] italic">curiosity</span>,{' '}
-              <span className="text-[#9A7B4F] italic">consistency</span>, and the willingness to try
-              something new.”
-            </blockquote>
-
-            <p className="text-base sm:text-lg text-[#6B6B6B] leading-relaxed max-w-xl mx-auto font-normal">
-              Every project teaches me something different. I see challenges as opportunities to
-              improve, explore unfamiliar concepts, and become a better problem solver.
-            </p>
-          </motion.div>
-        </section>
-
-        {/* Subtle Section Divider */}
-        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#ECE7DE] to-transparent" />
-
-        {/* =================================================================== */}
-        {/* 5. FUTURE VISION                                                   */}
-        {/* =================================================================== */}
-        <section className="py-8 sm:py-12">
-          <motion.div {...fadeInUp} className="max-w-3xl mx-auto text-left space-y-5">
-            <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9A7B4F]">
-              04 — FUTURE VISION
-            </span>
-
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#171717]">
-              Where I Want to Go.
-            </h2>
-
-            <div className="p-6 sm:p-10 rounded-3xl bg-white border border-[#ECE7DE] space-y-4 shadow-[0_6px_25px_rgba(23,23,23,0.02)]">
-              <p className="font-serif-display text-xl sm:text-2xl text-[#171717] leading-relaxed font-medium">
-                I'm working towards becoming a skilled technology professional, with a deeper
-                understanding of Artificial Intelligence and the ability to build impactful software
-                solutions.
-              </p>
-
-              <p className="text-base text-[#6B6B6B] leading-relaxed font-normal border-t border-[#ECE7DE] pt-4">
-                My goal is to keep learning, gain practical experience, and contribute to meaningful
-                projects.
-              </p>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* Subtle Section Divider */}
-        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#ECE7DE] to-transparent" />
-
-        {/* =================================================================== */}
-        {/* 8. TRANSITION TO SKILLS PAGE                                        */}
-        {/* =================================================================== */}
-        <section className="pt-8 sm:pt-12 pb-12 sm:pb-16 text-center">
-          <motion.div {...fadeInUp} className="max-w-xl mx-auto space-y-5">
-            <p className="font-serif-display text-2xl sm:text-3xl font-medium text-[#171717] tracking-tight">
-              Every journey is built one skill at a time.
-            </p>
-
-            <div className="pt-1">
-              <a
-                href="#skills"
-                onClick={handleScrollToSkills}
-                className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#171717] hover:bg-[#9A7B4F] text-white text-sm font-semibold transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7B4F]"
-              >
-                <span>Explore My Skills</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-            </div>
-          </motion.div>
         </section>
 
       </div>
