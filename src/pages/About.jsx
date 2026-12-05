@@ -139,28 +139,26 @@ const AboutPageBackground = ({ shouldReduceMotion }) => {
           shouldReduceMotion
             ? undefined
             : {
-                x: ['-4%', '5%', '-4%'],
                 y: ['-3%', '4%', '-3%'],
-                scale: [0.96, 1.06, 0.96],
+                scale: [0.96, 1.05, 0.96],
               }
         }
         transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-28 -left-24 w-[540px] h-[540px] rounded-full bg-gradient-to-br from-[#8A6B42]/20 via-[#B09164]/12 to-transparent blur-3xl"
+        className="absolute -top-28 left-[8%] w-[540px] h-[540px] rounded-full bg-gradient-to-br from-[#8A6B42]/20 via-[#B09164]/12 to-transparent blur-3xl"
       />
 
-      {/* Secondary counter-drifting deep sand & charcoal wash (lower-right) */}
+      {/* Secondary gentle deep sand & charcoal wash (lower-right) */}
       <motion.div
         animate={
           shouldReduceMotion
             ? undefined
             : {
-                x: ['4%', '-5%', '4%'],
                 y: ['4%', '-4%', '4%'],
                 scale: [1.04, 0.95, 1.04],
               }
         }
         transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-32 -right-24 w-[620px] h-[620px] rounded-full bg-gradient-to-tl from-[#6E532D]/18 via-[#9A7B4F]/10 to-transparent blur-3xl"
+        className="absolute -bottom-32 right-[8%] w-[600px] h-[600px] rounded-full bg-gradient-to-tl from-[#6E532D]/18 via-[#9A7B4F]/10 to-transparent blur-3xl"
       />
 
       {/* Subtle mid-canvas warm tonal anchor */}
@@ -246,46 +244,23 @@ const About = () => {
 
   // Active card state for the 5 About spotlight cards
   const [activeCard, setActiveCard] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isCardHovered, setIsCardHovered] = useState(false);
 
-  // Gentle auto-rotation across the 5 cards (pauses when user hovers or interacts)
+  // Gentle auto-rotation across the 5 cards (only pauses while hovering the card itself)
   useEffect(() => {
-    if (shouldReduceMotion || isPaused) return;
-    const timer = setInterval(() => {
+    if (shouldReduceMotion || isCardHovered) return;
+    const timer = setTimeout(() => {
       setActiveCard((prev) => (prev + 1) % aboutSpotlightCards.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [shouldReduceMotion, isPaused]);
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, [activeCard, isCardHovered, shouldReduceMotion]);
 
   const handlePrevCard = () => {
-    setIsPaused(true);
     setActiveCard((prev) => (prev - 1 + aboutSpotlightCards.length) % aboutSpotlightCards.length);
   };
 
   const handleNextCard = () => {
-    setIsPaused(true);
     setActiveCard((prev) => (prev + 1) % aboutSpotlightCards.length);
-  };
-
-  // Staggered entrance animation presets
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.1,
-        delayChildren: 0.05,
-      },
-    },
-  };
-
-  const staggerItem = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-    },
   };
 
   const perspectiveTags = [
@@ -312,37 +287,22 @@ const About = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Column (58% on desktop): Label, Heading, Expanded Bio & Highlights */}
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-50px' }}
-              className="lg:col-span-7 space-y-4 text-left"
-            >
-              {/* Section label with animated champagne-gold line */}
-              <motion.div variants={staggerItem} className="flex items-center gap-3">
+            <div className="lg:col-span-7 space-y-4 text-left">
+              {/* Section label with champagne-gold line */}
+              <div className="flex items-center gap-3">
                 <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#85683E] font-sans">
                   01 — ABOUT ME
                 </span>
-                <motion.div
-                  initial={{ scaleX: shouldReduceMotion ? 1 : 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-[1px] w-12 bg-[#85683E]/60 origin-left"
-                />
-              </motion.div>
+                <div className="h-[1px] w-12 bg-[#85683E]/60" />
+              </div>
 
               {/* Compact Editorial Serif Heading */}
-              <motion.h1
-                variants={staggerItem}
-                className="font-serif-display text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-bold text-[#171717] leading-[1.15] tracking-tight"
-              >
+              <h1 className="font-serif-display text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-bold text-[#171717] leading-[1.15] tracking-tight">
                 More Than Just a Developer.
-              </motion.h1>
+              </h1>
 
               {/* Expanded Introduction Paragraphs */}
-              <motion.div variants={staggerItem} className="space-y-3 max-w-xl">
+              <div className="space-y-3 max-w-xl">
                 <p className="text-sm sm:text-base lg:text-[17px] text-[#57544E] leading-relaxed font-normal">
                   I'm <span className="text-[#171717] font-medium">Dharshini Balasubramaniam</span>, a
                   Computer Science and Engineering student at{' '}
@@ -358,13 +318,10 @@ const About = () => {
                   <span className="text-[#171717] font-medium">Machine Learning, Generative AI, and Prompt Engineering</span>,
                   I focus on turning curiosity into practical, reliable software.
                 </p>
-              </motion.div>
+              </div>
 
               {/* Interactive Highlight Strip */}
-              <motion.div
-                variants={staggerItem}
-                className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1"
-              >
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 {profileHighlights.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -391,17 +348,14 @@ const About = () => {
                     </motion.div>
                   );
                 })}
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* Right Column (42% on desktop): Parallax & Editorial Visual Card */}
             <motion.div
               style={{ y: cardParallax }}
-              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24, scale: shouldReduceMotion ? 1 : 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ type: 'spring', stiffness: 280, damping: 24 }}
               className="lg:col-span-5 relative"
             >
               <div className="relative p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#DED6C6] hover:border-[#9A7B4F]/50 shadow-[0_12px_36px_rgba(23,23,23,0.06)] hover:shadow-[0_18px_48px_rgba(138,107,66,0.12)] transition-all duration-500 space-y-5 text-left">
@@ -420,14 +374,11 @@ const About = () => {
                 </blockquote>
 
                 <div className="pt-2 flex flex-wrap gap-2">
-                  {perspectiveTags.map((tag, idx) => (
+                  {perspectiveTags.map((tag) => (
                     <motion.span
                       key={tag}
-                      initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
                       whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.04 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.35, delay: 0.25 + idx * 0.06 }}
+                      transition={{ duration: 0.2 }}
                       className="px-3 py-1 rounded-full bg-[#FCFBF8] border border-[#ECE7DE] hover:border-[#9A7B4F]/50 hover:text-[#171717] text-[11px] font-medium text-[#6B6B6B] transition-colors cursor-default"
                     >
                       {tag}
@@ -439,45 +390,23 @@ const About = () => {
           </div>
         </section>
 
-        {/* Animated Subtle Section Divider */}
-        <motion.div
-          initial={{ scaleX: shouldReduceMotion ? 1 : 0, opacity: 0 }}
-          whileInView={{ scaleX: 1, opacity: 1 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4CCBC] to-transparent origin-center"
-        />
+        {/* Subtle Section Divider */}
+        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4CCBC] to-transparent" />
 
         {/* =================================================================== */}
         {/* 2. COMPACT 5-CARD PROFILE & JOURNEY SPOTLIGHT                       */}
         {/* =================================================================== */}
-        <section
-          className="py-4 sm:py-6"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
+        <section className="py-4 sm:py-6">
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Column: Heading & Interactive 5-Card Selector */}
-            <motion.div
-              initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-5 space-y-4 text-left"
-            >
+            <div className="lg:col-span-5 space-y-4 text-left">
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#85683E] font-sans">
                     02 — ACTIVE FOCUS
                   </span>
-                  <motion.div
-                    initial={{ scaleX: shouldReduceMotion ? 1 : 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-[1px] w-10 bg-[#85683E]/60 origin-left"
-                  />
+                  <div className="h-[1px] w-10 bg-[#85683E]/60" />
                 </div>
 
                 <h2 className="font-serif-display text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#171717] leading-[1.2]">
@@ -495,10 +424,7 @@ const About = () => {
                   {aboutSpotlightCards.map((card, idx) => (
                     <motion.button
                       key={card.index}
-                      onClick={() => {
-                        setIsPaused(true);
-                        setActiveCard(idx);
-                      }}
+                      onClick={() => setActiveCard(idx)}
                       whileHover={shouldReduceMotion ? undefined : { scale: 1.15 }}
                       whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
                       className="group relative py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7B4F] rounded"
@@ -541,10 +467,14 @@ const About = () => {
                   </motion.button>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right Column: Animated Spotlight Card */}
-            <div className="lg:col-span-7 relative flex items-center justify-start text-left w-full">
+            <div
+              className="lg:col-span-7 relative flex items-center justify-start text-left w-full"
+              onMouseEnter={() => setIsCardHovered(true)}
+              onMouseLeave={() => setIsCardHovered(false)}
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeCard}
