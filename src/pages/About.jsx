@@ -93,100 +93,136 @@ const aboutSpotlightCards = [
   },
 ];
 
-// Decorative floating particles behind cards
-const floatingParticles = [
-  { id: 1, size: 'w-2 h-2', left: '10%', top: '18%', duration: 5.2, delay: 0 },
-  { id: 2, size: 'w-1.5 h-1.5', left: '84%', top: '14%', duration: 6.4, delay: 0.8 },
-  { id: 3, size: 'w-2.5 h-2.5', left: '78%', top: '76%', duration: 7.1, delay: 0.4 },
-  { id: 4, size: 'w-1.5 h-1.5', left: '16%', top: '82%', duration: 5.8, delay: 1.2 },
-  { id: 5, size: 'w-2 h-2', left: '52%', top: '8%', duration: 6.8, delay: 0.5 },
-  { id: 6, size: 'w-1.5 h-1.5', left: '92%', top: '48%', duration: 5.5, delay: 1.5 },
+// Clean, full-page ambient nodes distributed across the entire About canvas
+const ambientNodes = [
+  { id: 1, size: 'w-1.5 h-1.5', left: '8%', top: '14%', duration: 7.2, delay: 0 },
+  { id: 2, size: 'w-2 h-2', left: '24%', top: '78%', duration: 8.6, delay: 0.7 },
+  { id: 3, size: 'w-1.5 h-1.5', left: '42%', top: '11%', duration: 7.8, delay: 1.4 },
+  { id: 4, size: 'w-2 h-2', left: '58%', top: '86%', duration: 9.1, delay: 0.4 },
+  { id: 5, size: 'w-1.5 h-1.5', left: '76%', top: '18%', duration: 6.9, delay: 1.1 },
+  { id: 6, size: 'w-2 h-2', left: '91%', top: '42%', duration: 8.4, delay: 0.3 },
+  { id: 7, size: 'w-1.5 h-1.5', left: '14%', top: '48%', duration: 7.6, delay: 1.8 },
+  { id: 8, size: 'w-1.5 h-1.5', left: '86%', top: '78%', duration: 8.2, delay: 0.9 },
 ];
 
-// Reusable animated backdrop rendered behind featured cards
-const AnimatedCardBackdrop = ({ shouldReduceMotion, variant = 'primary' }) => {
+// Full-page, clean & neat architectural UI background animation
+const AboutPageBackground = ({ shouldReduceMotion }) => {
   return (
-    <div className="absolute -inset-6 sm:-inset-8 pointer-events-none overflow-visible">
-      {/* Subtle architectural dot grid behind card */}
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 pointer-events-none overflow-hidden select-none"
+    >
+      {/* Subtle full-page architectural dot grid */}
       <div
-        className="absolute inset-4 rounded-[2rem] opacity-40"
+        className="absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            'radial-gradient(rgba(154, 123, 79, 0.28) 1px, transparent 1px)',
-          backgroundSize: '20px 20px',
-          maskImage: 'radial-gradient(ellipse at center, black 45%, transparent 78%)',
-          WebkitMaskImage: 'radial-gradient(ellipse at center, black 45%, transparent 78%)',
+            'radial-gradient(rgba(110, 86, 52, 0.24) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+          maskImage:
+            'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
         }}
       />
 
-      {/* Primary drifting warm gold orb */}
+      {/* Clean UI guide hairlines */}
+      <div className="absolute inset-0 opacity-50">
+        <div className="absolute inset-y-0 left-[12%] w-px bg-gradient-to-b from-transparent via-[#8C6D43]/15 to-transparent" />
+        <div className="absolute inset-y-0 right-[12%] w-px bg-gradient-to-b from-transparent via-[#8C6D43]/15 to-transparent" />
+        <div className="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-[#8C6D43]/12 to-transparent" />
+      </div>
+
+      {/* Primary slow-drifting warm bronze wash (upper-left to center) */}
       <motion.div
         animate={
           shouldReduceMotion
             ? undefined
             : {
-                x: variant === 'primary' ? [-14, 18, -14] : [16, -16, 16],
-                y: [-10, 14, -10],
-                scale: [0.94, 1.08, 0.94],
-                opacity: [0.5, 0.85, 0.5],
+                x: ['-4%', '5%', '-4%'],
+                y: ['-3%', '4%', '-3%'],
+                scale: [0.96, 1.06, 0.96],
               }
         }
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-2 left-4 right-12 bottom-8 rounded-full bg-gradient-to-br from-[#9A7B4F]/16 via-[#D4B98C]/12 to-transparent blur-2xl"
+        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -top-28 -left-24 w-[540px] h-[540px] rounded-full bg-gradient-to-br from-[#8A6B42]/20 via-[#B09164]/12 to-transparent blur-3xl"
       />
 
-      {/* Secondary counter-drifting amber glow */}
+      {/* Secondary counter-drifting deep sand & charcoal wash (lower-right) */}
       <motion.div
         animate={
           shouldReduceMotion
             ? undefined
             : {
-                x: variant === 'primary' ? [18, -12, 18] : [-14, 16, -14],
-                y: [12, -12, 12],
-                scale: [1.05, 0.92, 1.05],
-                opacity: [0.35, 0.7, 0.35],
+                x: ['4%', '-5%', '4%'],
+                y: ['4%', '-4%', '4%'],
+                scale: [1.04, 0.95, 1.04],
               }
         }
-        transition={{ duration: 9.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-10 left-12 right-2 bottom-2 rounded-full bg-gradient-to-tl from-[#C5A46D]/18 via-[#9A7B4F]/10 to-transparent blur-3xl"
+        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -bottom-32 -right-24 w-[620px] h-[620px] rounded-full bg-gradient-to-tl from-[#6E532D]/18 via-[#9A7B4F]/10 to-transparent blur-3xl"
       />
 
-      {/* Rotating subtle orbital ring */}
+      {/* Subtle mid-canvas warm tonal anchor */}
+      <motion.div
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : {
+                opacity: [0.35, 0.6, 0.35],
+                scale: [0.98, 1.04, 0.98],
+              }
+        }
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-1/3 left-1/3 w-[480px] h-[360px] rounded-full bg-[#171717]/[0.035] blur-3xl"
+      />
+
+      {/* Clean sweeping diagonal sheen across the full page */}
+      {!shouldReduceMotion && (
+        <motion.div
+          animate={{ x: ['-40%', '140%'] }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut', repeatDelay: 2 }}
+          className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#FBF9F4]/30 to-transparent -skew-x-12"
+        />
+      )}
+
+      {/* Large, clean geometric orbital arcs spanning the full background */}
       <motion.div
         animate={shouldReduceMotion ? undefined : { rotate: 360 }}
-        transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
-        className="absolute inset-2 sm:inset-3 rounded-[2.2rem] border border-dashed border-[#9A7B4F]/20"
-      />
+        transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+        className="absolute -top-40 right-[-10%] w-[640px] h-[640px] rounded-full border border-[#8A6B42]/15"
+      >
+        <span className="absolute top-1/2 -left-1 w-2 h-2 rounded-full bg-[#8A6B42]/35" />
+      </motion.div>
 
-      {/* Counter-rotating outer delicate ring */}
       <motion.div
         animate={shouldReduceMotion ? undefined : { rotate: -360 }}
-        transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
-        className="absolute inset-0 rounded-[2.6rem] border border-[#9A7B4F]/10"
-      />
+        transition={{ duration: 100, repeat: Infinity, ease: 'linear' }}
+        className="absolute -bottom-48 left-[-12%] w-[720px] h-[720px] rounded-full border border-[#6E532D]/12"
+      >
+        <span className="absolute top-12 right-1/4 w-1.5 h-1.5 rounded-full bg-[#6E532D]/35" />
+      </motion.div>
 
-      {/* Floating golden spark particles */}
-      {floatingParticles.map((p) => (
+      {/* Neat floating precision nodes across the full canvas */}
+      {ambientNodes.map((node) => (
         <motion.span
-          key={p.id}
-          style={{ left: p.left, top: p.top }}
+          key={node.id}
+          style={{ left: node.left, top: node.top }}
           animate={
             shouldReduceMotion
               ? undefined
               : {
-                  y: [-8, 10, -8],
-                  x: [-4, 6, -4],
-                  opacity: [0.25, 0.85, 0.25],
-                  scale: [0.8, 1.25, 0.8],
+                  y: [-8, 8, -8],
+                  opacity: [0.3, 0.7, 0.3],
                 }
           }
           transition={{
-            duration: p.duration,
-            delay: p.delay,
+            duration: node.duration,
+            delay: node.delay,
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className={`absolute ${p.size} rounded-full bg-[#9A7B4F]/45 shadow-[0_0_8px_rgba(154,123,79,0.45)]`}
+          className={`absolute ${node.size} rounded-full bg-[#7D613A]/45 ring-4 ring-[#8A6B42]/10`}
         />
       ))}
     </div>
@@ -263,8 +299,11 @@ const About = () => {
   const CurrentCardIcon = currentCard.icon;
 
   return (
-    <article className="w-full text-[#171717] bg-[#FCFBF8] selection:bg-[#9A7B4F]/15 selection:text-[#171717]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
+    <article className="relative w-full overflow-hidden py-12 sm:py-16 text-[#171717] bg-gradient-to-b from-[#EDE8DC] via-[#E8E2D4] to-[#EDE8DC] border-y border-[#DFD7C6] selection:bg-[#8A6B42]/20 selection:text-[#171717]">
+      <AboutPageBackground shouldReduceMotion={shouldReduceMotion} />
+
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
         
         {/* =================================================================== */}
         {/* 1. BALANCED TWO-COLUMN OPENING SECTION                              */}
@@ -282,7 +321,7 @@ const About = () => {
             >
               {/* Section label with animated champagne-gold line */}
               <motion.div variants={staggerItem} className="flex items-center gap-3">
-                <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9A7B4F] font-sans">
+                <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#85683E] font-sans">
                   01 — ABOUT ME
                 </span>
                 <motion.div
@@ -290,7 +329,7 @@ const About = () => {
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-[1px] w-12 bg-[#9A7B4F]/60 origin-left"
+                  className="h-[1px] w-12 bg-[#85683E]/60 origin-left"
                 />
               </motion.div>
 
@@ -304,7 +343,7 @@ const About = () => {
 
               {/* Expanded Introduction Paragraphs */}
               <motion.div variants={staggerItem} className="space-y-3 max-w-xl">
-                <p className="text-sm sm:text-base lg:text-[17px] text-[#6B6B6B] leading-relaxed font-normal">
+                <p className="text-sm sm:text-base lg:text-[17px] text-[#57544E] leading-relaxed font-normal">
                   I'm <span className="text-[#171717] font-medium">Dharshini Balasubramaniam</span>, a
                   Computer Science and Engineering student at{' '}
                   <span className="text-[#171717] font-medium">K.S.R. College of Engineering</span> who
@@ -312,7 +351,7 @@ const About = () => {
                   digital experiences.
                 </p>
 
-                <p className="text-sm sm:text-base text-[#6B6B6B] leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-[#57544E] leading-relaxed font-normal">
                   From engineering RESTful APIs with <span className="text-[#171717] font-medium">Node.js, Express.js, and MongoDB</span> during
                   my Backend Developer Internship at Touchmark Descience Pvt. Ltd. to building
                   AI-powered applications and exploring{' '}
@@ -355,7 +394,7 @@ const About = () => {
               </motion.div>
             </motion.div>
 
-            {/* Right Column (42% on desktop): Parallax & Animated Editorial Visual Card */}
+            {/* Right Column (42% on desktop): Parallax & Editorial Visual Card */}
             <motion.div
               style={{ y: cardParallax }}
               initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24, scale: shouldReduceMotion ? 1 : 0.96 }}
@@ -365,9 +404,7 @@ const About = () => {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5 relative"
             >
-              <AnimatedCardBackdrop shouldReduceMotion={shouldReduceMotion} variant="primary" />
-
-              <div className="relative p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#ECE7DE] hover:border-[#9A7B4F]/40 shadow-[0_10px_35px_rgba(23,23,23,0.04)] hover:shadow-[0_16px_45px_rgba(154,123,79,0.1)] transition-all duration-500 space-y-5 text-left">
+              <div className="relative p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#DED6C6] hover:border-[#9A7B4F]/50 shadow-[0_12px_36px_rgba(23,23,23,0.06)] hover:shadow-[0_18px_48px_rgba(138,107,66,0.12)] transition-all duration-500 space-y-5 text-left">
                 <div className="flex items-center justify-between border-b border-[#ECE7DE] pb-4">
                   <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#9A7B4F]">
                     STUDIO PERSPECTIVE
@@ -408,7 +445,7 @@ const About = () => {
           whileInView={{ scaleX: 1, opacity: 1 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#ECE7DE] to-transparent origin-center"
+          className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4CCBC] to-transparent origin-center"
         />
 
         {/* =================================================================== */}
@@ -431,7 +468,7 @@ const About = () => {
             >
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9A7B4F] font-sans">
+                  <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#85683E] font-sans">
                     02 — ACTIVE FOCUS
                   </span>
                   <motion.div
@@ -439,7 +476,7 @@ const About = () => {
                     whileInView={{ scaleX: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-[1px] w-10 bg-[#9A7B4F]/60 origin-left"
+                    className="h-[1px] w-10 bg-[#85683E]/60 origin-left"
                   />
                 </div>
 
@@ -448,7 +485,7 @@ const About = () => {
                 </h2>
               </div>
 
-              <p className="text-sm sm:text-base text-[#6B6B6B] leading-relaxed max-w-sm">
+              <p className="text-sm sm:text-base text-[#57544E] leading-relaxed max-w-sm">
                 Explore five key snapshots of my experience, AI specialization, projects, academics, and certifications.
               </p>
 
@@ -470,13 +507,13 @@ const About = () => {
                       <span
                         className={`block h-1.5 transition-all duration-300 rounded-full ${
                           activeCard === idx
-                            ? 'w-10 bg-[#9A7B4F]'
-                            : 'w-3.5 bg-[#ECE7DE] hover:bg-[#9A7B4F]/50'
+                            ? 'w-10 bg-[#85683E]'
+                            : 'w-3.5 bg-[#D4CCBC] hover:bg-[#85683E]/50'
                         }`}
                       />
                     </motion.button>
                   ))}
-                  <span className="text-xs font-mono text-[#9A7B4F] font-semibold pl-2">
+                  <span className="text-xs font-mono text-[#85683E] font-semibold pl-2">
                     0{activeCard + 1} / 0{aboutSpotlightCards.length}
                   </span>
                 </div>
@@ -488,7 +525,7 @@ const About = () => {
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
                     aria-label="Previous card"
-                    className="p-2 rounded-full bg-white border border-[#ECE7DE] hover:border-[#9A7B4F]/60 text-[#6B6B6B] hover:text-[#9A7B4F] transition-colors shadow-sm"
+                    className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#9A7B4F]/60 text-[#57544E] hover:text-[#85683E] transition-colors shadow-sm"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </motion.button>
@@ -498,7 +535,7 @@ const About = () => {
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
                     aria-label="Next card"
-                    className="p-2 rounded-full bg-white border border-[#ECE7DE] hover:border-[#9A7B4F]/60 text-[#6B6B6B] hover:text-[#9A7B4F] transition-colors shadow-sm"
+                    className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#9A7B4F]/60 text-[#57544E] hover:text-[#85683E] transition-colors shadow-sm"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </motion.button>
@@ -506,10 +543,8 @@ const About = () => {
               </div>
             </motion.div>
 
-            {/* Right Column: Animated Spotlight Card with Rich Animated Background */}
+            {/* Right Column: Animated Spotlight Card */}
             <div className="lg:col-span-7 relative flex items-center justify-start text-left w-full">
-              <AnimatedCardBackdrop shouldReduceMotion={shouldReduceMotion} variant="secondary" />
-
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeCard}
@@ -533,7 +568,7 @@ const About = () => {
                     duration: 0.45,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="relative w-full p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#ECE7DE] hover:border-[#9A7B4F]/40 shadow-[0_12px_40px_rgba(23,23,23,0.045)] hover:shadow-[0_18px_48px_rgba(154,123,79,0.1)] transition-colors duration-300 space-y-4 overflow-hidden"
+                  className="relative w-full p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#DED6C6] hover:border-[#9A7B4F]/50 shadow-[0_12px_40px_rgba(23,23,23,0.06)] hover:shadow-[0_18px_48px_rgba(138,107,66,0.12)] transition-colors duration-300 space-y-4 overflow-hidden"
                 >
                   {/* Subtle animated sheen inside card surface */}
                   {!shouldReduceMotion && (
@@ -609,6 +644,7 @@ const About = () => {
           </div>
         </section>
 
+        </div>
       </div>
     </article>
   );

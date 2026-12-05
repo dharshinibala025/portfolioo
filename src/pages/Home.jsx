@@ -14,12 +14,13 @@ const Home = () => {
         <HeroSection />
       </section>
 
-      {/* 2. Detailed Full-Bleed Screen Sections Container */}
-      <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20 space-y-20 lg:space-y-32">
-        <section id="about" className="w-full min-h-[85vh] flex flex-col justify-center pt-8">
-          <About />
-        </section>
+      {/* 2. Full-Bleed About Section */}
+      <section id="about" className="w-full min-h-[85vh] flex flex-col justify-center">
+        <About />
+      </section>
 
+      {/* 3. Detailed Screen Sections Container */}
+      <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20 space-y-20 lg:space-y-32">
         <section id="projects" className="w-full min-h-[80vh] flex flex-col justify-center pt-8">
           <Projects />
         </section>
