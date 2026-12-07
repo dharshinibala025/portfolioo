@@ -114,10 +114,10 @@ const AboutPageBackground = ({ shouldReduceMotion }) => {
     >
       {/* Subtle full-page architectural dot grid */}
       <div
-        className="absolute inset-0 opacity-70"
+        className="absolute inset-0 opacity-75"
         style={{
           backgroundImage:
-            'radial-gradient(rgba(110, 86, 52, 0.24) 1px, transparent 1px)',
+            'radial-gradient(rgba(168, 123, 44, 0.24) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
           maskImage:
             'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
@@ -127,13 +127,13 @@ const AboutPageBackground = ({ shouldReduceMotion }) => {
       />
 
       {/* Clean UI guide hairlines */}
-      <div className="absolute inset-0 opacity-50">
-        <div className="absolute inset-y-0 left-[12%] w-px bg-gradient-to-b from-transparent via-[#8C6D43]/15 to-transparent" />
-        <div className="absolute inset-y-0 right-[12%] w-px bg-gradient-to-b from-transparent via-[#8C6D43]/15 to-transparent" />
-        <div className="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-[#8C6D43]/12 to-transparent" />
+      <div className="absolute inset-0 opacity-55">
+        <div className="absolute inset-y-0 left-[12%] w-px bg-gradient-to-b from-transparent via-[#C49545]/20 to-transparent" />
+        <div className="absolute inset-y-0 right-[12%] w-px bg-gradient-to-b from-transparent via-[#C49545]/20 to-transparent" />
+        <div className="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-[#C49545]/16 to-transparent" />
       </div>
 
-      {/* Primary slow-drifting warm bronze wash (upper-left to center) */}
+      {/* Primary slow-drifting warm gold wash (upper-left to center) */}
       <motion.div
         animate={
           shouldReduceMotion
@@ -144,10 +144,10 @@ const AboutPageBackground = ({ shouldReduceMotion }) => {
               }
         }
         transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-28 left-[8%] w-[540px] h-[540px] rounded-full bg-gradient-to-br from-[#8A6B42]/20 via-[#B09164]/12 to-transparent blur-3xl"
+        className="absolute -top-28 left-[8%] w-[540px] h-[540px] rounded-full bg-gradient-to-br from-[#C49545]/22 via-[#D8AB57]/12 to-transparent blur-3xl"
       />
 
-      {/* Secondary gentle deep sand & charcoal wash (lower-right) */}
+      {/* Secondary gentle deep ochre & sand wash (lower-right) */}
       <motion.div
         animate={
           shouldReduceMotion
@@ -158,7 +158,7 @@ const AboutPageBackground = ({ shouldReduceMotion }) => {
               }
         }
         transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-32 right-[8%] w-[600px] h-[600px] rounded-full bg-gradient-to-tl from-[#6E532D]/18 via-[#9A7B4F]/10 to-transparent blur-3xl"
+        className="absolute -bottom-32 right-[8%] w-[600px] h-[600px] rounded-full bg-gradient-to-tl from-[#A87B2C]/18 via-[#C49545]/12 to-transparent blur-3xl"
       />
 
       {/* Subtle mid-canvas warm tonal anchor */}
@@ -188,17 +188,17 @@ const AboutPageBackground = ({ shouldReduceMotion }) => {
       <motion.div
         animate={shouldReduceMotion ? undefined : { rotate: 360 }}
         transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
-        className="absolute -top-40 right-[-10%] w-[640px] h-[640px] rounded-full border border-[#8A6B42]/15"
+        className="absolute -top-40 right-[-10%] w-[640px] h-[640px] rounded-full border border-[#C49545]/20"
       >
-        <span className="absolute top-1/2 -left-1 w-2 h-2 rounded-full bg-[#8A6B42]/35" />
+        <span className="absolute top-1/2 -left-1 w-2 h-2 rounded-full bg-[#C49545]/55 shadow-[0_0_10px_rgba(196,149,69,0.5)]" />
       </motion.div>
 
       <motion.div
         animate={shouldReduceMotion ? undefined : { rotate: -360 }}
         transition={{ duration: 100, repeat: Infinity, ease: 'linear' }}
-        className="absolute -bottom-48 left-[-12%] w-[720px] h-[720px] rounded-full border border-[#6E532D]/12"
+        className="absolute -bottom-48 left-[-12%] w-[720px] h-[720px] rounded-full border border-[#A87B2C]/15"
       >
-        <span className="absolute top-12 right-1/4 w-1.5 h-1.5 rounded-full bg-[#6E532D]/35" />
+        <span className="absolute top-12 right-1/4 w-1.5 h-1.5 rounded-full bg-[#C49545]/50 shadow-[0_0_8px_rgba(196,149,69,0.45)]" />
       </motion.div>
 
       {/* Neat floating precision nodes across the full canvas */}
@@ -211,7 +211,7 @@ const AboutPageBackground = ({ shouldReduceMotion }) => {
               ? undefined
               : {
                   y: [-8, 8, -8],
-                  opacity: [0.3, 0.7, 0.3],
+                  opacity: [0.35, 0.8, 0.35],
                 }
           }
           transition={{
@@ -220,7 +220,7 @@ const AboutPageBackground = ({ shouldReduceMotion }) => {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className={`absolute ${node.size} rounded-full bg-[#7D613A]/45 ring-4 ring-[#8A6B42]/10`}
+          className={`absolute ${node.size} rounded-full bg-[#C49545]/55 ring-4 ring-[#C49545]/12`}
         />
       ))}
     </div>
@@ -274,7 +274,7 @@ const About = () => {
   const CurrentCardIcon = currentCard.icon;
 
   return (
-    <article className="relative w-full overflow-hidden py-12 sm:py-16 text-[#171717] bg-gradient-to-b from-[#EDE8DC] via-[#E8E2D4] to-[#EDE8DC] border-y border-[#DFD7C6] selection:bg-[#8A6B42]/20 selection:text-[#171717]">
+    <article className="relative w-full overflow-hidden py-12 sm:py-16 text-[#171717] bg-gradient-to-b from-[#EDE8DC] via-[#E8E2D4] to-[#EDE8DC] border-y border-[#DFD7C6] selection:bg-[#C49545]/25 selection:text-[#171717]">
       <AboutPageBackground shouldReduceMotion={shouldReduceMotion} />
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20">
@@ -288,24 +288,54 @@ const About = () => {
             
             {/* Left Column (58% on desktop): Label, Heading, Expanded Bio & Highlights */}
             <div className="lg:col-span-7 space-y-4 text-left">
-              {/* Section label with champagne-gold line */}
+              {/* Section label with animated signature gold line */}
               <div className="flex items-center gap-3">
-                <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#85683E] font-sans">
+                <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9E7328] font-sans">
                   01 — ABOUT ME
                 </span>
-                <div className="h-[1px] w-12 bg-[#85683E]/60" />
+                <motion.div
+                  animate={shouldReduceMotion ? undefined : { scaleX: [0.85, 1.15, 0.85], opacity: [0.7, 1, 0.7] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="h-[1.5px] w-12 bg-gradient-to-r from-[#C49545] to-[#D8AB57]/40 origin-left rounded-full"
+                />
               </div>
 
-              {/* Compact Editorial Serif Heading */}
+              {/* Compact Editorial Serif Heading with Animated #C49545 Gold Highlight */}
               <h1 className="font-serif-display text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-bold text-[#171717] leading-[1.15] tracking-tight">
-                More Than Just a Developer.
+                More Than Just a{' '}
+                <span className="relative inline-block">
+                  <motion.span
+                    animate={
+                      shouldReduceMotion
+                        ? undefined
+                        : { backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }
+                    }
+                    transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(110deg, #A87B2C 0%, #C49545 38%, #E2BA6E 50%, #C49545 62%, #A87B2C 100%)',
+                      backgroundSize: '220% 100%',
+                    }}
+                    className="bg-clip-text text-transparent"
+                  >
+                    Developer.
+                  </motion.span>
+                  <motion.span
+                    animate={shouldReduceMotion ? undefined : { opacity: [0.45, 0.9, 0.45], scaleX: [0.92, 1, 0.92] }}
+                    transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                    className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-gradient-to-r from-[#C49545]/20 via-[#C49545] to-[#C49545]/20"
+                  />
+                </span>
               </h1>
 
               {/* Expanded Introduction Paragraphs */}
               <div className="space-y-3 max-w-xl">
                 <p className="text-sm sm:text-base lg:text-[17px] text-[#57544E] leading-relaxed font-normal">
-                  I'm <span className="text-[#171717] font-medium">Dharshini Balasubramaniam</span>, a
-                  Computer Science and Engineering student at{' '}
+                  I'm{' '}
+                  <span className="text-[#171717] font-semibold underline decoration-[#C49545]/65 decoration-2 underline-offset-4">
+                    Dharshini Balasubramaniam
+                  </span>
+                  , a Computer Science and Engineering student at{' '}
                   <span className="text-[#171717] font-medium">K.S.R. College of Engineering</span> who
                   enjoys exploring technology, experimenting with ideas, and creating meaningful
                   digital experiences.
@@ -329,13 +359,13 @@ const About = () => {
                       key={item.label}
                       whileHover={shouldReduceMotion ? undefined : { y: -4 }}
                       transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                      className="group p-3.5 rounded-2xl bg-white border border-[#ECE7DE] hover:border-[#9A7B4F]/45 shadow-[0_4px_18px_rgba(23,23,23,0.025)] hover:shadow-[0_10px_28px_rgba(154,123,79,0.08)] transition-colors duration-300"
+                      className="group p-3.5 rounded-2xl bg-white border border-[#DED6C6] hover:border-[#C49545]/70 shadow-[0_4px_18px_rgba(23,23,23,0.03)] hover:shadow-[0_12px_28px_rgba(196,149,69,0.14)] transition-colors duration-300"
                     >
                       <div className="flex items-center gap-2 mb-1.5">
-                        <span className="p-1.5 rounded-lg bg-[#9A7B4F]/10 text-[#9A7B4F] group-hover:bg-[#9A7B4F] group-hover:text-white transition-colors duration-300">
+                        <span className="p-1.5 rounded-lg bg-[#C49545]/12 text-[#A87B2C] group-hover:bg-[#C49545] group-hover:text-white transition-colors duration-300">
                           <Icon className="w-3.5 h-3.5" />
                         </span>
-                        <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#9A7B4F]">
+                        <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#A87B2C]">
                           {item.label}
                         </span>
                       </div>
@@ -358,19 +388,28 @@ const About = () => {
               transition={{ type: 'spring', stiffness: 280, damping: 24 }}
               className="lg:col-span-5 relative"
             >
-              <div className="relative p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#DED6C6] hover:border-[#9A7B4F]/50 shadow-[0_12px_36px_rgba(23,23,23,0.06)] hover:shadow-[0_18px_48px_rgba(138,107,66,0.12)] transition-all duration-500 space-y-5 text-left">
+              <div className="relative overflow-hidden p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#DED6C6] hover:border-[#C49545]/70 shadow-[0_12px_36px_rgba(23,23,23,0.06)] hover:shadow-[0_18px_48px_rgba(196,149,69,0.16)] transition-all duration-500 space-y-5 text-left">
+                {/* Animated #C49545 top accent hairline */}
+                <motion.div
+                  animate={shouldReduceMotion ? undefined : { x: ['-35%', '35%', '-35%'] }}
+                  transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49545] to-transparent"
+                />
+
                 <div className="flex items-center justify-between border-b border-[#ECE7DE] pb-4">
-                  <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#9A7B4F]">
+                  <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#A87B2C]">
                     STUDIO PERSPECTIVE
                   </span>
-                  <span className="flex h-2 w-2 relative">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9A7B4F] opacity-50" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#9A7B4F]" />
+                  <span className="flex h-2.5 w-2.5 relative">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C49545] opacity-60" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C49545]" />
                   </span>
                 </div>
 
                 <blockquote className="font-serif-display text-lg sm:text-xl font-medium text-[#171717] leading-relaxed italic">
-                  “Passionate about building at the intersection of emerging AI, computational systems, and human-centered design.”
+                  <span className="text-[#C49545] font-bold not-italic mr-1">“</span>
+                  Passionate about building at the intersection of emerging AI, computational systems, and human-centered design.
+                  <span className="text-[#C49545] font-bold not-italic ml-1">”</span>
                 </blockquote>
 
                 <div className="pt-2 flex flex-wrap gap-2">
@@ -379,7 +418,7 @@ const About = () => {
                       key={tag}
                       whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.04 }}
                       transition={{ duration: 0.2 }}
-                      className="px-3 py-1 rounded-full bg-[#FCFBF8] border border-[#ECE7DE] hover:border-[#9A7B4F]/50 hover:text-[#171717] text-[11px] font-medium text-[#6B6B6B] transition-colors cursor-default"
+                      className="px-3 py-1 rounded-full bg-[#FCFBF8] border border-[#ECE7DE] hover:border-[#C49545]/70 hover:bg-[#C49545]/10 hover:text-[#9E7328] text-[11px] font-medium text-[#6B6B6B] transition-colors cursor-default"
                     >
                       {tag}
                     </motion.span>
@@ -390,8 +429,11 @@ const About = () => {
           </div>
         </section>
 
-        {/* Subtle Section Divider */}
-        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4CCBC] to-transparent" />
+        {/* Subtle Section Divider with Signature Gold Accent */}
+        <div className="relative flex items-center justify-center">
+          <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#C49545]/45 to-transparent" />
+          <span className="absolute w-2 h-2 rotate-45 bg-[#C49545]/75 ring-4 ring-[#EAE4D7]" />
+        </div>
 
         {/* =================================================================== */}
         {/* 2. COMPACT 5-CARD PROFILE & JOURNEY SPOTLIGHT                       */}
@@ -403,14 +445,34 @@ const About = () => {
             <div className="lg:col-span-5 space-y-4 text-left">
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#85683E] font-sans">
+                  <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9E7328] font-sans">
                     02 — ACTIVE FOCUS
                   </span>
-                  <div className="h-[1px] w-10 bg-[#85683E]/60" />
+                  <motion.div
+                    animate={shouldReduceMotion ? undefined : { scaleX: [0.85, 1.15, 0.85], opacity: [0.7, 1, 0.7] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                    className="h-[1.5px] w-10 bg-gradient-to-r from-[#C49545] to-[#D8AB57]/40 origin-left rounded-full"
+                  />
                 </div>
 
                 <h2 className="font-serif-display text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#171717] leading-[1.2]">
-                  Currently Growing, Always Exploring.
+                  Currently Growing,{' '}
+                  <motion.span
+                    animate={
+                      shouldReduceMotion
+                        ? undefined
+                        : { backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }
+                    }
+                    transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(110deg, #A87B2C 0%, #C49545 38%, #E2BA6E 50%, #C49545 62%, #A87B2C 100%)',
+                      backgroundSize: '220% 100%',
+                    }}
+                    className="bg-clip-text text-transparent inline-block"
+                  >
+                    Always Exploring.
+                  </motion.span>
                 </h2>
               </div>
 
@@ -427,19 +489,19 @@ const About = () => {
                       onClick={() => setActiveCard(idx)}
                       whileHover={shouldReduceMotion ? undefined : { scale: 1.15 }}
                       whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
-                      className="group relative py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7B4F] rounded"
+                      className="group relative py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C49545] rounded"
                       aria-label={`View card ${card.index}: ${card.category}`}
                     >
                       <span
                         className={`block h-1.5 transition-all duration-300 rounded-full ${
                           activeCard === idx
-                            ? 'w-10 bg-[#85683E]'
-                            : 'w-3.5 bg-[#D4CCBC] hover:bg-[#85683E]/50'
+                            ? 'w-10 bg-gradient-to-r from-[#A87B2C] via-[#C49545] to-[#D8AB57]'
+                            : 'w-3.5 bg-[#D4CCBC] hover:bg-[#C49545]/60'
                         }`}
                       />
                     </motion.button>
                   ))}
-                  <span className="text-xs font-mono text-[#85683E] font-semibold pl-2">
+                  <span className="text-xs font-mono text-[#9E7328] font-semibold pl-2">
                     0{activeCard + 1} / 0{aboutSpotlightCards.length}
                   </span>
                 </div>
@@ -451,7 +513,7 @@ const About = () => {
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
                     aria-label="Previous card"
-                    className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#9A7B4F]/60 text-[#57544E] hover:text-[#85683E] transition-colors shadow-sm"
+                    className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#C49545] text-[#57544E] hover:text-[#A87B2C] transition-colors shadow-sm"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </motion.button>
@@ -461,7 +523,7 @@ const About = () => {
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
                     aria-label="Next card"
-                    className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#9A7B4F]/60 text-[#57544E] hover:text-[#85683E] transition-colors shadow-sm"
+                    className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#C49545] text-[#57544E] hover:text-[#A87B2C] transition-colors shadow-sm"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </motion.button>
@@ -498,25 +560,28 @@ const About = () => {
                     duration: 0.45,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="relative w-full p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#DED6C6] hover:border-[#9A7B4F]/50 shadow-[0_12px_40px_rgba(23,23,23,0.06)] hover:shadow-[0_18px_48px_rgba(138,107,66,0.12)] transition-colors duration-300 space-y-4 overflow-hidden"
+                  className="relative w-full p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#DED6C6] hover:border-[#C49545]/70 shadow-[0_12px_40px_rgba(23,23,23,0.06)] hover:shadow-[0_18px_48px_rgba(196,149,69,0.16)] transition-colors duration-300 space-y-4 overflow-hidden"
                 >
-                  {/* Subtle animated sheen inside card surface */}
+                  {/* Animated #C49545 top accent hairline */}
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49545]/80 to-transparent pointer-events-none" />
+
+                  {/* Subtle animated gold sheen inside card surface */}
                   {!shouldReduceMotion && (
                     <motion.div
                       key={`sheen-${activeCard}`}
-                      initial={{ x: '-120%', opacity: 0.35 }}
+                      initial={{ x: '-120%', opacity: 0.45 }}
                       animate={{ x: '160%', opacity: 0 }}
                       transition={{ duration: 1.4, ease: 'easeOut' }}
-                      className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#9A7B4F]/10 to-transparent skew-x-12 pointer-events-none"
+                      className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#C49545]/15 to-transparent skew-x-12 pointer-events-none"
                     />
                   )}
 
                   <div className="flex items-center justify-between border-b border-[#ECE7DE]/80 pb-3.5">
                     <div className="flex items-center gap-2.5">
-                      <span className="p-1.5 rounded-xl bg-[#9A7B4F]/10 text-[#9A7B4F]">
+                      <span className="p-1.5 rounded-xl bg-[#C49545]/12 text-[#A87B2C]">
                         <CurrentCardIcon className="w-4 h-4" />
                       </span>
-                      <span className="text-xs font-mono font-bold tracking-widest text-[#9A7B4F] uppercase px-2.5 py-1 rounded-full bg-[#9A7B4F]/10">
+                      <span className="text-xs font-mono font-bold tracking-widest text-[#A87B2C] uppercase px-2.5 py-1 rounded-full bg-[#C49545]/12 border border-[#C49545]/20">
                         {currentCard.index} · {currentCard.badge}
                       </span>
                     </div>
@@ -526,7 +591,7 @@ const About = () => {
                         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                         className="inline-flex"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-[#9A7B4F]" />
+                        <Sparkles className="w-3.5 h-3.5 text-[#C49545]" />
                       </motion.span>
                       {currentCard.category}
                     </span>
@@ -548,7 +613,7 @@ const About = () => {
                         initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: 0.08 + idx * 0.05 }}
-                        className="px-3 py-1 rounded-full bg-[#FCFBF8] border border-[#ECE7DE] text-[11px] font-medium text-[#6B6B6B]"
+                        className="px-3 py-1 rounded-full bg-[#FCFBF8] border border-[#ECE7DE] hover:border-[#C49545]/50 text-[11px] font-medium text-[#6B6B6B] transition-colors"
                       >
                         {tag}
                       </motion.span>
@@ -556,11 +621,11 @@ const About = () => {
                   </div>
 
                   {/* Progress Indicator Bar */}
-                  <div className="pt-2 flex items-center justify-between text-xs text-[#9A7B4F] font-mono">
+                  <div className="pt-2 flex items-center justify-between text-xs text-[#A87B2C] font-mono">
                     <span>0{activeCard + 1} OF 0{aboutSpotlightCards.length}</span>
-                    <div className="w-28 sm:w-36 h-1 bg-[#ECE7DE] rounded-full overflow-hidden">
+                    <div className="w-28 sm:w-36 h-1.5 bg-[#ECE7DE] rounded-full overflow-hidden">
                       <motion.div
-                        className="h-full bg-[#9A7B4F]"
+                        className="h-full bg-gradient-to-r from-[#A87B2C] via-[#C49545] to-[#D8AB57]"
                         initial={false}
                         animate={{ width: `${((activeCard + 1) / aboutSpotlightCards.length) * 100}%` }}
                         transition={{ duration: 0.35, ease: 'easeOut' }}
