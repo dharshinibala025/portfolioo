@@ -242,26 +242,54 @@ const About = () => {
     shouldReduceMotion ? [0, 0] : [14, -14]
   );
 
-  // Active card state for the 5 About spotlight cards
-  const [activeCard, setActiveCard] = useState(0);
-  const [isCardHovered, setIsCardHovered] = useState(false);
+  // Scroll-driven single-card showcase for Section 2 (02 — ACTIVE FOCUS)
+  const focusSectionRef = useRef(null);
+  const { scrollYProgress: focusProgress } = useScroll({
+    target: focusSectionRef,
+    offset: ['start start', 'end end'],
+  });
 
-  // Gentle auto-rotation across the 5 cards (only pauses while hovering the card itself)
+  const [activeCard, setActiveCard] = useState(0);
+  const [direction, setDirection] = useState(1);
+
   useEffect(() => {
-    if (shouldReduceMotion || isCardHovered) return;
-    const timer = setTimeout(() => {
-      setActiveCard((prev) => (prev + 1) % aboutSpotlightCards.length);
-    }, 4000);
-    return () => clearTimeout(timer);
-  }, [activeCard, isCardHovered, shouldReduceMotion]);
+    return focusProgress.on('change', (latest) => {
+      const nextIdx = Math.min(
+        aboutSpotlightCards.length - 1,
+        Math.max(0, Math.floor(latest * aboutSpotlightCards.length))
+      );
+      setActiveCard((prev) => {
+        if (prev !== nextIdx) {
+          setDirection(nextIdx > prev ? 1 : -1);
+        }
+        return nextIdx;
+      });
+    });
+  }, [focusProgress]);
+
+  const scrollToCard = (idx) => {
+    const clampedIdx = Math.min(aboutSpotlightCards.length - 1, Math.max(0, idx));
+    const el = focusSectionRef.current;
+    if (!el) return;
+
+    const sectionTop = el.getBoundingClientRect().top + window.scrollY;
+    const scrollableDistance = Math.max(1, el.offsetHeight - window.innerHeight);
+    const targetProgress = (clampedIdx + 0.5) / aboutSpotlightCards.length;
+    const targetY = sectionTop + targetProgress * scrollableDistance;
+
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  };
 
   const handlePrevCard = () => {
-    setActiveCard((prev) => (prev - 1 + aboutSpotlightCards.length) % aboutSpotlightCards.length);
+    scrollToCard((activeCard - 1 + aboutSpotlightCards.length) % aboutSpotlightCards.length);
   };
 
   const handleNextCard = () => {
-    setActiveCard((prev) => (prev + 1) % aboutSpotlightCards.length);
+    scrollToCard((activeCard + 1) % aboutSpotlightCards.length);
   };
+
+  const currentCard = aboutSpotlightCards[activeCard];
+  const CurrentCardIcon = currentCard.icon;
 
   const perspectiveTags = [
     'AI & Intelligent Systems',
@@ -270,21 +298,20 @@ const About = () => {
     'RESTful APIs',
   ];
 
-  const currentCard = aboutSpotlightCards[activeCard];
-  const CurrentCardIcon = currentCard.icon;
-
   return (
-    <article className="relative w-full overflow-hidden py-12 sm:py-16 text-[#171717] bg-gradient-to-b from-[#EDE8DC] via-[#E8E2D4] to-[#EDE8DC] border-y border-[#DFD7C6] selection:bg-[#C49545]/25 selection:text-[#171717]">
+    <article className="relative w-full overflow-x-clip text-[#171717] bg-gradient-to-b from-[#EDE8DC] via-[#E8E2D4] to-[#EDE8DC] border-y border-[#DFD7C6] selection:bg-[#C49545]/25 selection:text-[#171717]">
       <AboutPageBackground shouldReduceMotion={shouldReduceMotion} />
 
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
+      <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-24">
         
         {/* =================================================================== */}
-        {/* 1. BALANCED TWO-COLUMN OPENING SECTION                              */}
+        {/* 1. FULL-SCREEN FLUID OPENING SECTION                                */}
         {/* =================================================================== */}
-        <section ref={heroSectionRef} className="pt-2 sm:pt-4 pb-4 sm:pb-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <section
+          ref={heroSectionRef}
+          className="min-h-[calc(100vh-5rem)] flex items-center py-10 sm:py-14"
+        >
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-20 items-center">
             
             {/* Left Column (58% on desktop): Label, Heading, Expanded Bio & Highlights */}
             <div className="lg:col-span-7 space-y-4 text-left">
@@ -329,7 +356,7 @@ const About = () => {
               </h1>
 
               {/* Expanded Introduction Paragraphs */}
-              <div className="space-y-3 max-w-xl">
+              <div className="space-y-3.5 max-w-2xl">
                 <p className="text-sm sm:text-base lg:text-[17px] text-[#57544E] leading-relaxed font-normal">
                   I'm{' '}
                   <span className="text-[#171717] font-semibold underline decoration-[#C49545]/65 decoration-2 underline-offset-4">
@@ -436,210 +463,219 @@ const About = () => {
         </div>
 
         {/* =================================================================== */}
-        {/* 2. COMPACT 5-CARD PROFILE & JOURNEY SPOTLIGHT                       */}
+        {/* 2. SCROLL-PINNED SINGLE-CARD ACTIVITY FOCUS SHOWCASE                */}
         {/* =================================================================== */}
-        <section className="py-4 sm:py-6">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Column: Heading & Interactive 5-Card Selector */}
-            <div className="lg:col-span-5 space-y-4 text-left">
-              <div className="space-y-2">
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9E7328] font-sans">
-                    02 — ACTIVE FOCUS
-                  </span>
-                  <motion.div
-                    animate={shouldReduceMotion ? undefined : { scaleX: [0.85, 1.15, 0.85], opacity: [0.7, 1, 0.7] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="h-[1.5px] w-10 bg-gradient-to-r from-[#C49545] to-[#D8AB57]/40 origin-left rounded-full"
-                  />
-                </div>
-
-                <h2 className="font-serif-display text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#171717] leading-[1.2]">
-                  Currently Growing,{' '}
-                  <motion.span
-                    animate={
-                      shouldReduceMotion
-                        ? undefined
-                        : { backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }
-                    }
-                    transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-                    style={{
-                      backgroundImage:
-                        'linear-gradient(110deg, #A87B2C 0%, #C49545 38%, #E2BA6E 50%, #C49545 62%, #A87B2C 100%)',
-                      backgroundSize: '220% 100%',
-                    }}
-                    className="bg-clip-text text-transparent inline-block"
-                  >
-                    Always Exploring.
-                  </motion.span>
-                </h2>
-              </div>
-
-              <p className="text-sm sm:text-base text-[#57544E] leading-relaxed max-w-sm">
-                Explore five key snapshots of my experience, AI specialization, projects, academics, and certifications.
-              </p>
-
-              {/* Interactive Card Controls & Progress Dots */}
-              <div className="flex items-center justify-between max-w-sm pt-1">
-                <div className="flex items-center gap-2">
-                  {aboutSpotlightCards.map((card, idx) => (
-                    <motion.button
-                      key={card.index}
-                      onClick={() => setActiveCard(idx)}
-                      whileHover={shouldReduceMotion ? undefined : { scale: 1.15 }}
-                      whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
-                      className="group relative py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C49545] rounded"
-                      aria-label={`View card ${card.index}: ${card.category}`}
-                    >
-                      <span
-                        className={`block h-1.5 transition-all duration-300 rounded-full ${
-                          activeCard === idx
-                            ? 'w-10 bg-gradient-to-r from-[#A87B2C] via-[#C49545] to-[#D8AB57]'
-                            : 'w-3.5 bg-[#D4CCBC] hover:bg-[#C49545]/60'
-                        }`}
-                      />
-                    </motion.button>
-                  ))}
-                  <span className="text-xs font-mono text-[#9E7328] font-semibold pl-2">
-                    0{activeCard + 1} / 0{aboutSpotlightCards.length}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <motion.button
-                    type="button"
-                    onClick={handlePrevCard}
-                    whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
-                    aria-label="Previous card"
-                    className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#C49545] text-[#57544E] hover:text-[#A87B2C] transition-colors shadow-sm"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </motion.button>
-                  <motion.button
-                    type="button"
-                    onClick={handleNextCard}
-                    whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
-                    aria-label="Next card"
-                    className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#C49545] text-[#57544E] hover:text-[#A87B2C] transition-colors shadow-sm"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </motion.button>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Animated Spotlight Card */}
-            <div
-              className="lg:col-span-7 relative flex items-center justify-start text-left w-full"
-              onMouseEnter={() => setIsCardHovered(true)}
-              onMouseLeave={() => setIsCardHovered(false)}
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeCard}
-                  initial={{
-                    opacity: 0,
-                    y: shouldReduceMotion ? 0 : 20,
-                    scale: shouldReduceMotion ? 1 : 0.97,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                  }}
-                  exit={{
-                    opacity: 0,
-                    y: shouldReduceMotion ? 0 : -20,
-                    scale: shouldReduceMotion ? 1 : 0.97,
-                  }}
-                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-                  transition={{
-                    duration: 0.45,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="relative w-full p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#DED6C6] hover:border-[#C49545]/70 shadow-[0_12px_40px_rgba(23,23,23,0.06)] hover:shadow-[0_18px_48px_rgba(196,149,69,0.16)] transition-colors duration-300 space-y-4 overflow-hidden"
-                >
-                  {/* Animated #C49545 top accent hairline */}
-                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49545]/80 to-transparent pointer-events-none" />
-
-                  {/* Subtle animated gold sheen inside card surface */}
-                  {!shouldReduceMotion && (
-                    <motion.div
-                      key={`sheen-${activeCard}`}
-                      initial={{ x: '-120%', opacity: 0.45 }}
-                      animate={{ x: '160%', opacity: 0 }}
-                      transition={{ duration: 1.4, ease: 'easeOut' }}
-                      className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#C49545]/15 to-transparent skew-x-12 pointer-events-none"
-                    />
-                  )}
-
-                  <div className="flex items-center justify-between border-b border-[#ECE7DE]/80 pb-3.5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="p-1.5 rounded-xl bg-[#C49545]/12 text-[#A87B2C]">
-                        <CurrentCardIcon className="w-4 h-4" />
-                      </span>
-                      <span className="text-xs font-mono font-bold tracking-widest text-[#A87B2C] uppercase px-2.5 py-1 rounded-full bg-[#C49545]/12 border border-[#C49545]/20">
-                        {currentCard.index} · {currentCard.badge}
-                      </span>
-                    </div>
-                    <span className="text-xs text-[#6B6B6B] hidden sm:flex items-center gap-1.5 font-medium">
-                      <motion.span
-                        animate={shouldReduceMotion ? undefined : { rotate: [0, 15, -10, 0] }}
-                        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                        className="inline-flex"
-                      >
-                        <Sparkles className="w-3.5 h-3.5 text-[#C49545]" />
-                      </motion.span>
-                      {currentCard.category}
+        <section ref={focusSectionRef} className="relative h-[280vh]">
+          <div className="sticky top-[76px] min-h-[calc(100vh-76px)] flex items-center py-6 sm:py-10">
+            <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 xl:gap-20 items-center">
+              
+              {/* Left Column: Heading, Scroll Progress & Controls */}
+              <div className="lg:col-span-5 space-y-4 sm:space-y-5 text-left">
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#9E7328] font-sans">
+                      02 — ACTIVE FOCUS
                     </span>
+                    <motion.div
+                      animate={shouldReduceMotion ? undefined : { scaleX: [0.85, 1.15, 0.85], opacity: [0.7, 1, 0.7] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                      className="h-[1.5px] w-10 bg-gradient-to-r from-[#C49545] to-[#D8AB57]/40 origin-left rounded-full"
+                    />
                   </div>
 
-                  <h3 className="font-serif-display text-xl sm:text-2xl lg:text-[26px] font-bold text-[#171717] leading-snug">
-                    {currentCard.title}
-                  </h3>
+                  <h2 className="font-serif-display text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#171717] leading-[1.2]">
+                    Currently Growing,{' '}
+                    <motion.span
+                      animate={
+                        shouldReduceMotion
+                          ? undefined
+                          : { backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }
+                      }
+                      transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(110deg, #A87B2C 0%, #C49545 38%, #E2BA6E 50%, #C49545 62%, #A87B2C 100%)',
+                        backgroundSize: '220% 100%',
+                      }}
+                      className="bg-clip-text text-transparent inline-block"
+                    >
+                      Always Exploring.
+                    </motion.span>
+                  </h2>
+                </div>
 
-                  <p className="text-sm sm:text-base text-[#6B6B6B] leading-relaxed font-normal">
-                    {currentCard.detail}
-                  </p>
+                <p className="text-sm sm:text-base text-[#57544E] leading-relaxed max-w-md">
+                  Scroll to cycle through five key snapshots of my experience, AI specialization, projects, academics, and certifications.
+                </p>
 
-                  {/* Valid skill/highlight tags for this card */}
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {currentCard.highlights.map((tag, idx) => (
-                      <motion.span
-                        key={tag}
-                        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, delay: 0.08 + idx * 0.05 }}
-                        className="px-3 py-1 rounded-full bg-[#FCFBF8] border border-[#ECE7DE] hover:border-[#C49545]/50 text-[11px] font-medium text-[#6B6B6B] transition-colors"
+                {/* Scroll Progress Track & Interactive Controls */}
+                <div className="space-y-3 max-w-md pt-1">
+                  {/* Continuous scroll progress bar */}
+                  <div className="w-full h-[2px] bg-[#D4CCBC]/70 rounded-full overflow-hidden">
+                    <motion.div
+                      style={{ scaleX: focusProgress }}
+                      className="h-full origin-left bg-gradient-to-r from-[#A87B2C] via-[#C49545] to-[#D8AB57]"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      {aboutSpotlightCards.map((card, idx) => (
+                        <motion.button
+                          key={card.index}
+                          type="button"
+                          onClick={() => scrollToCard(idx)}
+                          whileHover={shouldReduceMotion ? undefined : { scale: 1.15 }}
+                          whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+                          className="group relative py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C49545] rounded"
+                          aria-label={`View card ${card.index}: ${card.category}`}
+                        >
+                          <span
+                            className={`block h-1.5 transition-all duration-300 rounded-full ${
+                              activeCard === idx
+                                ? 'w-10 bg-gradient-to-r from-[#A87B2C] via-[#C49545] to-[#D8AB57]'
+                                : 'w-3.5 bg-[#D4CCBC] hover:bg-[#C49545]/60'
+                            }`}
+                          />
+                        </motion.button>
+                      ))}
+                      <span className="text-xs font-mono text-[#9E7328] font-semibold pl-2">
+                        0{activeCard + 1} / 0{aboutSpotlightCards.length}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <motion.button
+                        type="button"
+                        onClick={handlePrevCard}
+                        whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+                        aria-label="Previous card"
+                        className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#C49545] text-[#57544E] hover:text-[#A87B2C] transition-colors shadow-sm"
                       >
-                        {tag}
-                      </motion.span>
-                    ))}
-                  </div>
-
-                  {/* Progress Indicator Bar */}
-                  <div className="pt-2 flex items-center justify-between text-xs text-[#A87B2C] font-mono">
-                    <span>0{activeCard + 1} OF 0{aboutSpotlightCards.length}</span>
-                    <div className="w-28 sm:w-36 h-1.5 bg-[#ECE7DE] rounded-full overflow-hidden">
-                      <motion.div
-                        className="h-full bg-gradient-to-r from-[#A87B2C] via-[#C49545] to-[#D8AB57]"
-                        initial={false}
-                        animate={{ width: `${((activeCard + 1) / aboutSpotlightCards.length) * 100}%` }}
-                        transition={{ duration: 0.35, ease: 'easeOut' }}
-                      />
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                      </motion.button>
+                      <motion.button
+                        type="button"
+                        onClick={handleNextCard}
+                        whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+                        aria-label="Next card"
+                        className="p-2 rounded-full bg-white/95 border border-[#DED6C6] hover:border-[#C49545] text-[#57544E] hover:text-[#A87B2C] transition-colors shadow-sm"
+                      >
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </motion.button>
                     </div>
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                </div>
+              </div>
 
+              {/* Right Column: Single Static-Position Card Animated by Scroll */}
+              <div className="lg:col-span-7 relative flex items-center justify-start text-left w-full">
+                <AnimatePresence mode="wait" custom={direction}>
+                  <motion.div
+                    key={activeCard}
+                    custom={direction}
+                    initial={{
+                      opacity: 0,
+                      y: shouldReduceMotion ? 0 : direction * 28,
+                      scale: shouldReduceMotion ? 1 : 0.97,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: shouldReduceMotion ? 0 : direction * -28,
+                      scale: shouldReduceMotion ? 1 : 0.97,
+                    }}
+                    whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                    transition={{
+                      duration: 0.4,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="relative w-full p-6 sm:p-8 lg:p-10 rounded-3xl bg-white/95 backdrop-blur-sm border border-[#DED6C6] hover:border-[#C49545]/75 shadow-[0_14px_44px_rgba(23,23,23,0.06)] hover:shadow-[0_18px_48px_rgba(196,149,69,0.16)] transition-colors duration-300 space-y-4 overflow-hidden"
+                  >
+                    {/* Animated #C49545 top accent hairline */}
+                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49545]/85 to-transparent pointer-events-none" />
+
+                    {/* Subtle animated gold sheen sweeping inside card on change */}
+                    {!shouldReduceMotion && (
+                      <motion.div
+                        key={`sheen-${activeCard}`}
+                        initial={{ x: '-120%', opacity: 0.45 }}
+                        animate={{ x: '160%', opacity: 0 }}
+                        transition={{ duration: 1.3, ease: 'easeOut' }}
+                        className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#C49545]/15 to-transparent skew-x-12 pointer-events-none"
+                      />
+                    )}
+
+                    <div className="flex items-center justify-between border-b border-[#ECE7DE]/80 pb-3.5">
+                      <div className="flex items-center gap-2.5">
+                        <span className="p-1.5 rounded-xl bg-[#C49545]/12 text-[#A87B2C]">
+                          <CurrentCardIcon className="w-4 h-4" />
+                        </span>
+                        <span className="text-xs font-mono font-bold tracking-widest text-[#A87B2C] uppercase px-2.5 py-1 rounded-full bg-[#C49545]/12 border border-[#C49545]/20">
+                          {currentCard.index} · {currentCard.badge}
+                        </span>
+                      </div>
+                      <span className="text-xs text-[#6B6B6B] hidden sm:flex items-center gap-1.5 font-medium">
+                        <motion.span
+                          animate={shouldReduceMotion ? undefined : { rotate: [0, 15, -10, 0] }}
+                          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                          className="inline-flex"
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-[#C49545]" />
+                        </motion.span>
+                        {currentCard.category}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif-display text-xl sm:text-2xl lg:text-[28px] font-bold text-[#171717] leading-snug">
+                      {currentCard.title}
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-[#6B6B6B] leading-relaxed font-normal">
+                      {currentCard.detail}
+                    </p>
+
+                    {/* Valid skill/highlight tags for this card */}
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {currentCard.highlights.map((tag, idx) => (
+                        <motion.span
+                          key={tag}
+                          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.3, delay: 0.06 + idx * 0.04 }}
+                          className="px-3 py-1 rounded-full bg-[#FCFBF8] border border-[#ECE7DE] hover:border-[#C49545]/50 text-[11px] font-medium text-[#6B6B6B] transition-colors"
+                        >
+                          {tag}
+                        </motion.span>
+                      ))}
+                    </div>
+
+                    {/* Progress Indicator Bar */}
+                    <div className="pt-2 flex items-center justify-between text-xs text-[#A87B2C] font-mono">
+                      <span>0{activeCard + 1} OF 0{aboutSpotlightCards.length}</span>
+                      <div className="w-28 sm:w-36 h-1.5 bg-[#ECE7DE] rounded-full overflow-hidden">
+                        <motion.div
+                          className="h-full bg-gradient-to-r from-[#A87B2C] via-[#C49545] to-[#D8AB57]"
+                          initial={false}
+                          animate={{ width: `${((activeCard + 1) / aboutSpotlightCards.length) * 100}%` }}
+                          transition={{ duration: 0.35, ease: 'easeOut' }}
+                        />
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+            </div>
           </div>
         </section>
 
-        </div>
       </div>
     </article>
   );
