@@ -108,7 +108,7 @@ const FRAGMENT_SHADER = `
 
     // Distance depth fade toward background color
     float span = max(abs(uFrontZ - uBackZ), 0.001);
-    float depthFactor = clamp((uFrontZ - vWorldPos.z) / span, 0.0, 1.0);
+    float depthFactor = clamp(abs(uFrontZ - vWorldPos.z) / span, 0.0, 1.0);
     color = mix(color, uFadeColor, depthFactor * clamp(uDepthFade, 0.0, 1.0));
 
     gl_FragColor = vec4(color, tex.a * edgeAlpha * uAlpha);
@@ -151,7 +151,9 @@ const CircularCarousel = ({
 
   // Keep latest callbacks without recreating WebGL context
   const callbacksRef = useRef({ onChange, onItemClick });
-  callbacksRef.current = { onChange, onItemClick };
+  useEffect(() => {
+    callbacksRef.current = { onChange, onItemClick };
+  }, [onChange, onItemClick]);
 
   const safeItems = useMemo(() => (Array.isArray(items) ? items : []), [items]);
 
@@ -582,15 +584,15 @@ const CircularCarousel = ({
   const activeItem = safeItems[activeIndex] || safeItems[0];
 
   return (
-    <div className={`relative w-full select-none ${className}`} style={style}>
+    <div className={`relative w-full flex flex-col select-none ${className}`} style={style}>
       <div
         ref={containerRef}
-        className="w-full h-full cursor-grab active:cursor-grabbing"
+        className="w-full flex-1 min-h-0 cursor-grab active:cursor-grabbing"
         style={{ touchAction: 'pan-y' }}
       />
 
       {captions && activeItem && (
-        <div className="mt-3 flex flex-col items-center text-center px-4">
+        <div className="pt-3 pb-1 flex flex-col items-center text-center px-4 shrink-0">
           <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#A87B2C]">
             <span>{String(activeIndex + 1).padStart(2, '0')}</span>
             <span className="text-[#D4CCBC]">/</span>

@@ -1,246 +1,319 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Monitor, Code, Laptop } from 'lucide-react';
-import profileImg from '../assets/profile.png';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useOutletContext } from 'react-router-dom';
+import profileCutout from '../assets/profile_bw_cutout.png';
+
+// Crisp 8-arm coral asterisk matching the reference hero & ticker icons
+const CoralAsterisk = ({ className = 'w-4 h-4' }) => (
+  <svg
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <path
+      d="M16 2V30M2 16H30M6.1 6.1L25.9 25.9M25.9 6.1L6.1 25.9"
+      stroke="#F04432"
+      strokeWidth="3.2"
+      strokeLinecap="square"
+    />
+  </svg>
+);
+
+// Small 4-point coral sparkle star near the portrait
+const CoralSparkle = ({ className = 'w-4 h-4' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="#F04432"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+  </svg>
+);
+
+// Hollow coral geometric burst outline positioned behind the portrait
+const CoralGeometricBurst = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 420 420"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <path
+      d="
+        M 186 20 H 234 V 142 L 320 56 L 354 90 L 268 176 H 394 V 224 H 268 L 354 310 L 320 344 L 234 258 V 384 H 186 V 258 L 100 344 L 66 310 L 152 224 H 26 V 176 H 152 L 66 90 L 100 56 L 186 142 Z
+      "
+      stroke="#F04432"
+      strokeWidth="4.5"
+      strokeLinejoin="miter"
+    />
+  </svg>
+);
+
+// 3x4 coral dot grid for top-left & bottom-right corner decorations
+const CoralDotMatrix = ({ className = '' }) => (
+  <div className={`grid grid-cols-3 gap-[7px] pointer-events-none ${className}`} aria-hidden="true">
+    {Array.from({ length: 12 }).map((_, i) => (
+      <span key={i} className="w-[3.5px] h-[3.5px] rounded-full bg-[#F04432]" />
+    ))}
+  </div>
+);
+
+const tickerItems = [
+  'UI/UX DESIGN',
+  'BRANDING',
+  'DEVELOPMENT',
+  'STRATEGY',
+  'PRODUCT DESIGN',
+  'MOTION GRAPHIC',
+  'ART DIRECTION',
+];
 
 const HeroSection = () => {
-  // Parallax motion tracking on mouse move
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const shouldReduceMotion = useReducedMotion();
+  const outletCtx = useOutletContext() || {};
+  const introReady = outletCtx.introReady ?? true;
 
-  const springConfig = { damping: 30, stiffness: 100 };
-  const dx = useSpring(mouseX, springConfig);
-  const dy = useSpring(mouseY, springConfig);
-
-  const layer1X = useTransform(dx, [-0.5, 0.5], [-12, 12]);
-  const layer1Y = useTransform(dy, [-0.5, 0.5], [-12, 12]);
-  const layer2X = useTransform(dx, [-0.5, 0.5], [15, -15]);
-  const layer2Y = useTransform(dy, [-0.5, 0.5], [15, -15]);
-
-  const handleMouseMove = (e) => {
-    const { clientX, clientY } = e;
-    const { innerWidth, innerHeight } = window;
-    mouseX.set(clientX / innerWidth - 0.5);
-    mouseY.set(clientY / innerHeight - 0.5);
-  };
-
-  const handleClickExplore = (e) => {
+  const handleScrollTo = (e, id) => {
     e.preventDefault();
-    const projectsSection = document.getElementById('projects');
-    if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleClickAbout = (e) => {
-    e.preventDefault();
-    const aboutSection = document.getElementById('about');
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const cards = [
-    {
-      num: '01',
-      title: 'UI/UX Design',
-      desc: 'Crafting responsive, intuitive web interfaces and user-centered digital experiences.',
-      icon: Monitor,
-    },
-    {
-      num: '02',
-      title: 'Backend & AI',
-      desc: 'Building RESTful APIs with Node.js, Express, MongoDB, and Generative AI integrations.',
-      icon: Code,
-    },
-    {
-      num: '03',
-      title: 'Software Development',
-      desc: 'Solving complex problems through clean code, robust algorithms, and modern tools.',
-      icon: Laptop,
-    },
-  ];
+  const textEase = [0.22, 1, 0.36, 1];
 
   return (
-    <div 
-      onMouseMove={handleMouseMove}
-      className="relative w-full bg-[#F8F6F1] text-[#171717] min-h-[85vh] flex flex-col justify-between overflow-hidden pt-4 pb-10 px-6 sm:px-12 lg:px-20 select-none"
-    >
-      {/* ---------------------------------------------------- */}
-      {/* Background Soft Glow & Ambient Layers */}
-      {/* ---------------------------------------------------- */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-[#C49545]/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/3 right-1/6 w-[350px] h-[350px] bg-[#171C24]/5 rounded-full blur-3xl" />
-      </div>
+    <div className="relative w-full bg-[#F5F5F3] text-[#111111] min-h-[calc(100vh-76px)] sm:min-h-[calc(100vh-84px)] flex flex-col justify-between overflow-hidden select-none">
+      {/* Top-Left 3x4 Coral Dot Decoration */}
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: introReady ? 1 : 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="absolute top-8 sm:top-10 left-3 sm:left-5 z-10 pointer-events-none"
+      >
+        <CoralDotMatrix />
+      </motion.div>
 
-      {/* ---------------------------------------------------- */}
-      {/* Top Main Hero Grid */}
-      {/* ---------------------------------------------------- */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-2 pb-6">
-        
-        {/* ==================================================== */}
-        {/* LEFT SIDE (55% Width on Desktop) */}
-        {/* ==================================================== */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left py-2 sm:py-4">
-          
-          {/* Tagline label with horizontal gold line */}
-          <div className="flex items-center gap-3 mb-4">
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#8C8C8C] font-sans">
-              WELCOME TO MY PORTFOLIO
-            </span>
-            <div className="h-[2px] w-10 bg-[#C49545] rounded-full" />
-          </div>
+      {/* Bottom-Right 3x4 Coral Dot Decoration */}
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: introReady ? 1 : 0 }}
+        transition={{ duration: 0.6, delay: 0.25 }}
+        className="absolute bottom-3 sm:bottom-5 right-3 sm:right-5 z-30 pointer-events-none"
+      >
+        <CoralDotMatrix />
+      </motion.div>
 
-          {/* Main Heading */}
-          <h1 className="font-serif-display text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] font-bold text-[#171717] leading-[1.06] tracking-tight mb-4">
-            Hello,<br />
-            I'm <span className="text-[#C49545]">Dharshini.</span>
+      {/* Main Two-Column Hero Content */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-8 sm:px-14 lg:px-20 pt-4 sm:pt-6 lg:pt-8 pb-2 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        {/* Left Column: Coral Eyebrow, Staggered Bold Uppercase Heading, Tagline, CTAs */}
+        <div className="lg:col-span-7 flex flex-col items-start text-left">
+          {/* Coral dot + horizontal grey line */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
+            animate={introReady ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
+            transition={{ duration: 0.5, delay: 0.05, ease: textEase }}
+            className="flex items-center gap-3 mb-6"
+          >
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F04432]" />
+            <span className="h-[1px] w-20 sm:w-24 bg-[#D8D8D5]" />
+          </motion.div>
+
+          {/* Staggered Hero Heading */}
+          <h1 className="font-display font-bold uppercase text-[#111111] text-[34px] sm:text-[46px] lg:text-[52px] xl:text-[58px] leading-[1.08] tracking-[-0.02em]">
+            <motion.span
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: textEase }}
+              className="block"
+            >
+              HI, I&apos;M DHARSHINI.
+            </motion.span>
+
+            <motion.span
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.55, delay: 0.22, ease: textEase }}
+              className="block"
+            >
+              A COMPUTER SCIENCE
+            </motion.span>
+
+            <motion.span
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.55, delay: 0.32, ease: textEase }}
+              className="block"
+            >
+              STUDENT{' '}
+              <motion.span
+                animate={shouldReduceMotion ? undefined : { rotate: [0, 45, 0] }}
+                transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+                className="inline-flex align-middle ml-1.5 -mt-1.5"
+              >
+                <CoralAsterisk className="w-[30px] h-[30px] sm:w-[40px] sm:h-[40px] lg:w-[44px] lg:h-[44px]" />
+              </motion.span>
+            </motion.span>
           </h1>
 
-          {/* Sub-description paragraph */}
-          <p className="font-sans text-base sm:text-lg text-[#666666] leading-relaxed max-w-lg mb-8 font-normal">
-            I build digital experiences that are intuitive, efficient and designed to make an impact.
-          </p>
+          {/* Tagline: LEARN * BUILD * INNOVATE */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ duration: 0.5, delay: 0.42, ease: textEase }}
+            className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3 text-[13px] sm:text-[15px] font-semibold uppercase tracking-[0.06em] text-[#111111]"
+          >
+            <span>LEARN</span>
+            <CoralAsterisk className="w-3.5 h-3.5" />
+            <span>BUILD</span>
+            <CoralAsterisk className="w-3.5 h-3.5" />
+            <span>INNOVATE</span>
+          </motion.div>
 
-          {/* CTA Buttons - Aligned Horizontally */}
-          <div className="flex items-center gap-6 flex-wrap">
-            {/* Primary Gold Button */}
-            <a
+          {/* CTA Buttons */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ duration: 0.5, delay: 0.52, ease: textEase }}
+            className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4"
+          >
+            <motion.a
               href="#projects"
-              onClick={handleClickExplore}
-              className="inline-flex items-center justify-center gap-2 bg-[#C49545] hover:bg-[#A87B2C] px-7 py-3.5 text-xs font-bold tracking-wider uppercase text-white shadow-sm transition-all duration-200 cursor-pointer rounded-[3px]"
+              onClick={(e) => handleScrollTo(e, 'projects')}
+              whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              className="inline-flex items-center gap-2.5 bg-[#111111] hover:bg-[#F04432] text-[#FFFFFF] px-6 py-3 rounded-[6px] text-[13px] font-medium transition-colors duration-200 cursor-pointer"
             >
-              <span>EXPLORE MY WORK</span>
-              <ArrowRight size={15} />
-            </a>
+              <span>Explore My Work</span>
+              <span aria-hidden="true">→</span>
+            </motion.a>
 
-            {/* Secondary Underlined Text Link */}
-            <a
+            <motion.a
               href="#about"
-              onClick={handleClickAbout}
-              className="text-xs font-bold tracking-widest uppercase text-[#171717] hover:text-[#C49545] transition-colors relative py-1 border-b-2 border-[#C49545]"
+              onClick={(e) => handleScrollTo(e, 'about')}
+              whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              className="inline-flex items-center gap-2.5 bg-transparent border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF] px-6 py-3 rounded-[6px] text-[13px] font-medium transition-colors duration-200 cursor-pointer"
             >
-              ABOUT ME
-            </a>
-          </div>
+              <span>Know More</span>
+              <span aria-hidden="true">↓</span>
+            </motion.a>
+          </motion.div>
         </div>
 
-
-        {/* ==================================================== */}
-        {/* RIGHT SIDE (45% Width on Desktop) */}
-        {/* Layered Composition with Portrait */}
-        {/* ==================================================== */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end items-center relative mt-6 lg:mt-0">
-          <div className="relative w-full max-w-md lg:max-w-xl flex items-center justify-center lg:justify-end py-4">
-            
-            {/* 1. Deep Navy / Charcoal Organic Curve Layer */}
+        {/* Right Column: Moderately Sized Complete B&W Portrait (z-20) over Larger Coral Geometric Burst (z-0) */}
+        <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end self-center">
+          <div className="relative w-[300px] sm:w-[360px] lg:w-[400px] xl:w-[420px] h-[285px] sm:h-[335px] lg:h-[365px] xl:h-[385px] flex items-end justify-center">
+            {/* Coral Geometric Burst Behind Portrait — wider than portrait so arms frame top & sides clearly */}
             <motion.div
-              style={{ x: layer2X, y: layer2Y }}
-              animate={{ rotate: [0, 2, 0, -2, 0] }}
-              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-[320px] h-[320px] sm:w-[380px] sm:h-[380px] lg:w-[440px] lg:h-[440px] rounded-[42%_58%_70%_30%/45%_45%_55%_55%] bg-[#171C24] opacity-90 shadow-2xl -z-20 transform translate-x-4 translate-y-4"
-            />
-
-            {/* 2. Muted Luxury Gold Curved Wave Shape Layer */}
-            <motion.div
-              style={{ x: layer1X, y: layer1Y }}
-              animate={{ rotate: [0, -3, 0, 3, 0] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-[310px] h-[310px] sm:w-[370px] sm:h-[370px] lg:w-[430px] lg:h-[430px] rounded-[55%_45%_35%_65%/60%_40%_60%_40%] bg-gradient-to-br from-[#D8AB57] via-[#C49545] to-[#A87B2C] opacity-95 shadow-xl -z-10"
-            />
-
-            {/* 3. Thin Golden Ring Outline */}
-            <motion.div
-              animate={{ scale: [0.98, 1.02, 0.98], rotate: [0, 180, 360] }}
-              transition={{ scale: { duration: 6, repeat: Infinity, ease: "easeInOut" }, rotate: { duration: 40, repeat: Infinity, ease: "linear" } }}
-              className="absolute w-[340px] h-[340px] sm:w-[410px] sm:h-[410px] lg:w-[470px] lg:h-[470px] rounded-full border border-[#C49545]/40 pointer-events-none -z-5"
-            />
-
-            {/* 4. Minimal Dotted Grid Matrix Decoration */}
-            <div className="absolute -top-4 -right-2 grid grid-cols-4 gap-2.5 opacity-45 pointer-events-none">
-              {[...Array(12)].map((_, i) => (
-                <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#C49545]" />
-              ))}
-            </div>
-            <div className="absolute -bottom-4 -left-2 grid grid-cols-4 gap-2.5 opacity-35 pointer-events-none">
-              {[...Array(12)].map((_, i) => (
-                <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#171C24]" />
-              ))}
-            </div>
-
-            {/* 5. Dominant Circular Portrait Frame with Slow Floating Animation */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              whileHover={{ scale: 1.02 }}
-              className="relative z-10 w-72 h-72 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] rounded-full border-4 border-white shadow-[0_25px_60px_rgba(23,28,36,0.16)] overflow-hidden bg-white flex items-center justify-center group transition-shadow duration-500 hover:shadow-[0_30px_70px_rgba(196,149,69,0.3)]"
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
+              animate={
+                introReady
+                  ? shouldReduceMotion
+                    ? { opacity: 1, scale: 1 }
+                    : {
+                        opacity: 1,
+                        scale: 1,
+                        y: [-5, 5, -5],
+                        rotate: [-1.5, 1.5, -1.5],
+                      }
+                  : { opacity: 0, scale: 0.9 }
+              }
+              transition={{
+                opacity: { duration: 0.7, delay: 0.18, ease: textEase },
+                scale: { duration: 0.7, delay: 0.18, ease: textEase },
+                y: { duration: 7, repeat: Infinity, ease: 'easeInOut' },
+                rotate: { duration: 9, repeat: Infinity, ease: 'easeInOut' },
+              }}
+              className="absolute inset-0 -translate-y-3 sm:-translate-y-4 flex items-center justify-center pointer-events-none z-0"
             >
-              <img
-                src={profileImg}
-                alt="Dharshini"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                style={{
-                  clipPath: 'circle(43.5% at 50% 50%)',
-                  transform: 'scale(1.15)',
-                }}
-              />
+              <CoralGeometricBurst className="w-[285px] h-[285px] sm:w-[340px] sm:h-[340px] lg:w-[380px] lg:h-[380px] xl:w-[400px] xl:h-[400px]" />
             </motion.div>
 
+            {/* Left Coral 4-point Sparkle Star */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.6 }}
+              animate={
+                introReady
+                  ? shouldReduceMotion
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 1, scale: [0.95, 1.1, 0.95], y: [-4, 4, -4] }
+                  : { opacity: 0, scale: 0.6 }
+              }
+              transition={{
+                opacity: { duration: 0.5, delay: 0.35 },
+                scale: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' },
+                y: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' },
+              }}
+              className="absolute left-3 sm:left-4 top-12 sm:top-14 z-10 pointer-events-none"
+            >
+              <CoralSparkle className="w-4 h-4 sm:w-5 sm:h-5" />
+            </motion.div>
+
+            {/* Right Coral 4-point Sparkle Star */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.6 }}
+              animate={
+                introReady
+                  ? shouldReduceMotion
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 1, scale: [1.05, 0.9, 1.05], y: [4, -4, 4] }
+                  : { opacity: 0, scale: 0.6 }
+              }
+              transition={{
+                opacity: { duration: 0.5, delay: 0.4 },
+                scale: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
+                y: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
+              }}
+              className="absolute right-2 sm:right-3 bottom-12 sm:bottom-14 z-10 pointer-events-none"
+            >
+              <CoralSparkle className="w-4 h-4 sm:w-5 sm:h-5" />
+            </motion.div>
+
+            {/* Moderately sized complete B&W portrait (uncropped object-contain) strictly above geometric decorations */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.96 }}
+              animate={
+                introReady
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 20, scale: 0.96 }
+              }
+              transition={{ duration: 0.8, delay: 0.2, ease: textEase }}
+              className="relative z-20 w-[225px] sm:w-[265px] lg:w-[290px] xl:w-[305px] h-[278px] sm:h-[328px] lg:h-[358px] xl:h-[376px] flex items-end justify-center"
+            >
+              <img
+                src={profileCutout}
+                alt="Dharshini B"
+                className="w-full h-full object-contain object-bottom grayscale contrast-105 block"
+              />
+            </motion.div>
           </div>
         </div>
-
       </div>
 
-      {/* ---------------------------------------------------- */}
-      {/* Bottom Row: 3 Service Cards + Action Button Section */}
-      {/* ---------------------------------------------------- */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-4">
-        
-        {/* Left 3 Cards */}
-        <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {cards.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.num}
-                className="bg-[#FAF7F2] border border-[#EFEBE1] rounded-2xl p-5 flex items-start gap-4 transition-all duration-300 hover:shadow-md hover:border-[#E5DEC9]"
-              >
-                {/* Left Circular Icon Badge */}
-                <div className="w-12 h-12 shrink-0 rounded-full bg-[#EDE7DA] flex items-center justify-center text-[#8C6D37]">
-                  <Icon size={20} />
-                </div>
-
-                {/* Right Content */}
-                <div className="flex flex-col items-start text-left">
-                  <span className="text-xs font-bold text-[#C49545] mb-0.5 tracking-wider">
-                    {item.num}
+      {/* Bottom Diagonal Black Ticker Bar (Fully visible below portrait, Right-to-Left Continuous Marquee) */}
+      <div className="relative z-30 w-[112%] -ml-[6%] mt-4 sm:mt-5 lg:mt-6 mb-7 sm:mb-9 -rotate-[3.2deg] bg-[#111111] py-3 sm:py-3.5 overflow-hidden">
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { x: ['0%', '-50%'] }}
+          transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+          className="flex w-max items-center"
+        >
+          {[0, 1].map((dupIndex) => (
+            <div key={dupIndex} className="flex items-center shrink-0">
+              {tickerItems.map((label) => (
+                <div key={`${dupIndex}-${label}`} className="flex items-center shrink-0">
+                  <span className="px-5 sm:px-7 text-[11px] sm:text-[13px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF] whitespace-nowrap">
+                    {label}
                   </span>
-                  <h3 className="text-sm font-bold text-[#171717] mb-1 font-serif-display">
-                    {item.title}
-                  </h3>
-                  <p className="text-[11px] sm:text-xs text-[#7A7A7A] leading-relaxed font-normal">
-                    {item.desc}
-                  </p>
+                  <CoralAsterisk className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Far Right Black Rectangular Button */}
-        <div className="lg:col-span-3 flex justify-start lg:justify-end">
-          <a
-            href="#projects"
-            onClick={handleClickExplore}
-            className="w-full sm:w-auto bg-[#111111] hover:bg-black text-white font-bold text-xs tracking-[0.2em] px-8 py-5 uppercase rounded-[3px] transition-all duration-300 shadow-md flex items-center justify-center gap-2 cursor-pointer group"
-          >
-            <span>VIEW ALL WORKS</span>
-            <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </div>
-
+              ))}
+            </div>
+          ))}
+        </motion.div>
       </div>
-
     </div>
   );
 };

@@ -1,12 +1,47 @@
+import { useMemo, useState } from 'react';
 import PageHeader from '../components/PageHeader';
 import GsapReveal from '../components/GsapReveal';
 import SkillWebGraph from '../components/SkillWebGraph';
+import CircularCarousel from '../components/CircularCarousel';
+import { createSkillCardTexture } from '../utils/skillCardTextures';
 
 import { motion } from 'framer-motion';
-import { certificates } from '../data/content';
-import { Award, CheckCircle2 } from 'lucide-react';
+import {
+    skills as languageSkills,
+    frameworks as frameworkSkills,
+    databases as databaseSkills,
+    tools as toolSkills,
+    aiSkills,
+    certificates,
+} from '../data/content';
+import { Award, CheckCircle2, Rotate3d } from 'lucide-react';
+
+const PRESET_OPTIONS = [
+    { id: 'cylinder', label: 'Cylinder' },
+    { id: 'orbit', label: 'Orbit' },
+    { id: 'wheel', label: 'Wheel' },
+];
 
 const Skills = () => {
+    const [carouselPreset, setCarouselPreset] = useState('cylinder');
+
+    const carouselItems = useMemo(() => {
+        const combined = [
+            ...languageSkills.map((s) => ({ ...s, catLabel: 'Language' })),
+            ...frameworkSkills.map((s) => ({ ...s, catLabel: 'Framework' })),
+            ...databaseSkills.map((s) => ({ ...s, catLabel: 'Database' })),
+            ...aiSkills.map((s) => ({ ...s, catLabel: 'AI & LLMs' })),
+            ...toolSkills.slice(0, 4).map((s) => ({ ...s, catLabel: 'Tool' })),
+        ];
+
+        return combined.map((skill, idx) => ({
+            src: createSkillCardTexture(skill, idx),
+            alt: `${skill.name} — ${skill.usedIn}`,
+            title: skill.name,
+            subtitle: `${skill.catLabel} · ${skill.usedIn}`,
+        }));
+    }, []);
+
     return (
         <section className="pb-6">
             <GsapReveal>
@@ -16,6 +51,67 @@ const Skills = () => {
                     description="Interactive technical matrix of backend frameworks, databases, core languages, AI specializations, and verified certifications."
                 />
             </GsapReveal>
+
+            {/* 3D Circular Carousel Showcase */}
+            <div className="my-8 rounded-3xl bg-[#F4F0E7]/85 border border-[#E5DEC9] p-4 sm:p-6 shadow-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 px-2">
+                    <div className="flex items-center gap-2.5">
+                        <span className="p-2 rounded-xl bg-[#C49545]/15 text-[#A87B2C]">
+                            <Rotate3d className="w-4 h-4" />
+                        </span>
+                        <div>
+                            <h3 className="font-serif-display text-lg sm:text-xl font-bold text-[#171717]">
+                                3D Interactive Skill Ring
+                            </h3>
+                            <p className="text-xs text-[#6B6B6B]">
+                                Drag to spin with momentum, hover to pause, or click any card to bring it forward.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/90 border border-[#E5DEC9] self-start sm:self-auto">
+                        {PRESET_OPTIONS.map((opt) => (
+                            <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => setCarouselPreset(opt.id)}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                                    carouselPreset === opt.id
+                                        ? 'bg-[#C49545] text-white shadow-xs'
+                                        : 'text-[#6B6B6B] hover:text-[#171717]'
+                                }`}
+                            >
+                                {opt.label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                <CircularCarousel
+                    items={carouselItems}
+                    preset={carouselPreset}
+                    intro="rise"
+                    cardWidth={220}
+                    aspectRatio={512 / 560}
+                    gap={25}
+                    autoplay="drift"
+                    speed={14}
+                    direction="left"
+                    draggable={true}
+                    momentum={0.6}
+                    snap={true}
+                    pauseOnHover={true}
+                    focusOnClick={true}
+                    parallax={0.3}
+                    stretch={0.5}
+                    depthFade={0.55}
+                    fadeColor="#F4F0E7"
+                    innerShade={0.6}
+                    cornerRadius={14}
+                    captions={true}
+                    className="h-[430px] sm:h-[490px]"
+                />
+            </div>
 
             <SkillWebGraph />
 
