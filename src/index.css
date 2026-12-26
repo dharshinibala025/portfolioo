@@ -73,6 +73,10 @@ body {
   .field-input {
     @apply w-full rounded-xl border border-[#D8D8D5] bg-[#F5F5F3]/60 px-4 py-3 text-sm text-[#111111] placeholder-[#777777] transition-colors duration-200 focus:border-[#F04432] focus:bg-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#F04432];
   }
+
+  .contact-input {
+    @apply w-full border border-[#FFFFFF]/25 bg-[#FFFFFF]/[0.03] px-4 py-3.5 text-sm text-[#FFFFFF] placeholder-[#FFFFFF]/50 transition-colors duration-200 focus:border-[#F04432] focus:outline-none focus:ring-1 focus:ring-[#F04432];
+  }
 }
 
 @keyframes cursor-blink {

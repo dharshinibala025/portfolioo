@@ -264,12 +264,18 @@ const HeroSection = () => {
                   : { opacity: 0, y: 20, scale: 0.96 }
               }
               transition={{ duration: 0.8, delay: 0.2, ease: textEase }}
-              className="relative z-20 w-[56%] h-[74%] rounded-2xl overflow-hidden border border-[#D8D8D5] bg-[#FFFFFF] shadow-[0_14px_34px_rgba(17,17,17,0.08)]"
+              style={{
+                clipPath:
+                  'polygon(24% 0%, 76% 0%, 100% 21%, 100% 79%, 76% 100%, 24% 100%, 0% 79%, 0% 21%)',
+                WebkitClipPath:
+                  'polygon(24% 0%, 76% 0%, 100% 21%, 100% 79%, 76% 100%, 24% 100%, 0% 79%, 0% 21%)',
+              }}
+              className="relative z-20 mb-[3.5%] w-[58%] h-[70%] overflow-hidden"
             >
               <img
                 src={profileNew}
                 alt="Dharshini B"
-                className="w-full h-full object-cover object-[50%_38%] grayscale contrast-[1.06] block"
+                className="w-full h-full object-cover object-[50%_41%] grayscale contrast-[1.06] block"
               />
             </motion.div>
           </div>

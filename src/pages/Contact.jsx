@@ -1,33 +1,17 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-} from 'lucide-react';
+import { ArrowUpRight, Check, Send } from 'lucide-react';
 import emailjs from '@emailjs/browser';
-import PageHeader from '../components/PageHeader';
-import { personalInfo, socials } from '../data/content';
+import { socials } from '../data/content';
 import GsapReveal from '../components/GsapReveal';
 
 const Contact = () => {
   const shouldReduceMotion = useReducedMotion();
   const formRef = useRef(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -50,7 +34,7 @@ const Contact = () => {
         () => {
           setIsSubmitted(true);
           setIsSending(false);
-          setFormData({ name: '', email: '', message: '' });
+          setFormData({ name: '', email: '', subject: '', message: '' });
         },
         (error) => {
           console.error(error?.text || error);
@@ -61,84 +45,61 @@ const Contact = () => {
   };
 
   return (
-    <section className="relative py-4">
+    <section className="relative">
       <GsapReveal>
-        <PageHeader
-          eyebrow="Let's Connect"
-          title="Get In Touch"
-          description="Available for Backend Development, Generative AI, and Software Engineering roles. Reach out via email, phone, or message."
-        />
-      </GsapReveal>
+        <div className="grid items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="flex flex-col">
+            <div className="relative flex flex-1 flex-col justify-between border-b-[3px] border-[#F04432] bg-[#FFFFFF] px-8 py-10 sm:px-11 sm:py-12 lg:px-12 lg:py-14">
+              <div>
+                <div className="mb-7 flex items-center gap-3" aria-hidden="true">
+                  <span className="h-3 w-3 rotate-45 bg-[#F04432]" />
+                  <span className="h-px w-12 bg-[#F04432]" />
+                </div>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-6 space-y-6">
-          <div className="rounded-3xl bg-[#111111] text-[#FFFFFF] p-7 sm:p-9 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F04432]">
-                <Mail size={15} /> Primary Contact
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFFFFF]/20 px-3 py-1 text-[11px] font-semibold text-[#FFFFFF]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#F04432] animate-pulse" />
-                Available for Roles
-              </span>
-            </div>
+                <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-tight text-[#111111] sm:text-6xl xl:text-7xl">
+                  Contact Me.
+                </h1>
 
-            <div>
-              <span className="block text-xs text-[#FFFFFF]/60 mb-1">Direct Email Address</span>
-              <h3 className="font-display font-bold text-lg sm:text-xl break-all">
-                {personalInfo.email}
-              </h3>
-            </div>
+                <p className="mt-7 max-w-md text-sm leading-relaxed text-[#777777] sm:text-base">
+                  I'd love to hear from you! Whether you have a project idea, an opportunity, or
+                  just want to connect, feel free to send me a message.
+                </p>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#F04432] hover:bg-[#FFFFFF] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] hover:text-[#111111] transition-colors cursor-pointer"
-              >
-                {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
-                <span>{copiedEmail ? 'Email Copied!' : 'Copy Email'}</span>
-              </button>
-
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#FFFFFF]/25 px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#111111] transition-colors"
-              >
-                <span>Send Email</span>
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-[#D8D8D5] bg-[#FFFFFF] p-5 space-y-2">
-              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F04432]">
-                <Phone size={14} /> Phone / WhatsApp
+                <p className="mt-4 max-w-md font-display text-sm font-semibold leading-relaxed text-[#111111] sm:text-base">
+                  Let's connect and create something meaningful.
+                </p>
               </div>
-              <a
-                href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-                className="block font-display font-semibold text-sm text-[#111111] hover:text-[#F04432] transition-colors"
-              >
-                {personalInfo.phone}
-              </a>
-            </div>
 
-            <div className="rounded-2xl border border-[#D8D8D5] bg-[#FFFFFF] p-5 space-y-2">
-              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F04432]">
-                <MapPin size={14} /> Location
+              <div className="mt-10 flex items-end justify-between gap-4">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#777777]">
+                  Follow Along
+                </span>
+                <svg
+                  width="58"
+                  height="58"
+                  viewBox="0 0 58 58"
+                  fill="none"
+                  aria-hidden="true"
+                  className="shrink-0"
+                >
+                  <path
+                    d="M6 8C22 10 42 18 46 40"
+                    stroke="#F04432"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M38 35L46 43L52 34"
+                    stroke="#F04432"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </div>
-              <p className="font-display font-semibold text-sm text-[#111111]">
-                {personalInfo.location}
-              </p>
             </div>
-          </div>
 
-          <div className="rounded-3xl border border-[#D8D8D5] bg-[#FFFFFF] p-6 space-y-4">
-            <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#111111]">
-              Professional Networks
-            </span>
-
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-3 px-1 pt-6">
               {socials.map((social) => {
                 const Icon = social.icon;
                 return (
@@ -147,26 +108,31 @@ const Contact = () => {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 rounded-xl border border-[#D8D8D5] bg-[#F5F5F3] px-4 py-2.5 text-xs font-semibold text-[#111111] hover:border-[#F04432] hover:bg-[#111111] hover:text-[#FFFFFF] transition-colors"
+                    className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] transition-colors hover:text-[#F04432]"
                   >
                     <Icon size={16} />
                     <span>{social.label}</span>
-                    <ArrowUpRight size={12} />
+                    <ArrowUpRight
+                      size={12}
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </a>
                 );
               })}
             </div>
           </div>
-        </div>
 
-        <div className="lg:col-span-6">
-          <div className="rounded-3xl border border-[#D8D8D5] bg-[#FFFFFF] p-6 sm:p-8">
-            <div className="mb-6">
-              <h3 className="font-display text-xl font-bold text-[#111111]">Leave a Note</h3>
-              <p className="text-xs text-[#777777] mt-1">
-                If you prefer to send a message directly from the website, fill in any details below.
-              </p>
+          <div className="bg-[#080808] px-8 py-10 sm:px-11 sm:py-12 lg:px-14 lg:py-14">
+            <div className="mb-9 flex items-center gap-3" aria-hidden="true">
+              <span className="h-px w-8 bg-[#F04432]" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FFFFFF]/60">
+                Say Hello
+              </span>
             </div>
+
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl">
+              Send Me A Message
+            </h2>
 
             <AnimatePresence mode="wait">
               {isSubmitted ? (
@@ -175,13 +141,13 @@ const Contact = () => {
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
-                  className="py-10 text-center space-y-3"
+                  className="py-16 text-center space-y-3"
                 >
-                  <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#111111] text-[#F04432]">
+                  <div className="mx-auto inline-flex h-12 w-12 items-center justify-center border border-[#F04432] text-[#F04432]">
                     <Check size={24} />
                   </div>
-                  <h4 className="font-display text-xl font-bold text-[#111111]">Message Sent</h4>
-                  <p className="text-xs text-[#777777] max-w-xs mx-auto leading-relaxed">
+                  <h4 className="font-display text-xl font-bold text-[#FFFFFF]">Message Sent</h4>
+                  <p className="mx-auto max-w-xs text-xs leading-relaxed text-[#FFFFFF]/60">
                     Thank you. Your message has been received and Dharshini will get back to you
                     soon.
                   </p>
@@ -190,63 +156,93 @@ const Contact = () => {
                     onClick={() => setIsSubmitted(false)}
                     className="mt-2 text-xs font-semibold text-[#F04432] hover:underline cursor-pointer"
                   >
-                    Send another note →
+                    Send another message →
                   </button>
                 </motion.div>
               ) : (
-                <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+                <form ref={formRef} onSubmit={handleSubmit} className="mt-8 space-y-6">
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="name"
+                        className="mb-2.5 block text-xs font-semibold tracking-wide text-[#FFFFFF]"
+                      >
+                        First Name
+                      </label>
+                      <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your first name"
+                        className="contact-input"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="email"
+                        className="mb-2.5 block text-xs font-semibold tracking-wide text-[#FFFFFF]"
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="your.email@example.com"
+                        className="contact-input"
+                      />
+                    </div>
+                  </div>
+
                   <div>
-                    <label htmlFor="name" className="block text-xs font-semibold text-[#111111] mb-1.5">
-                      Name
+                    <label
+                      htmlFor="subject"
+                      className="mb-2.5 block text-xs font-semibold tracking-wide text-[#FFFFFF]"
+                    >
+                      Subject
                     </label>
                     <input
-                      id="name"
-                      name="name"
+                      id="subject"
+                      name="subject"
                       type="text"
                       required
-                      value={formData.name}
+                      value={formData.subject}
                       onChange={handleChange}
-                      placeholder="Your name"
-                      className="field-input"
+                      placeholder="What would you like to talk about?"
+                      className="contact-input"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-xs font-semibold text-[#111111] mb-1.5">
-                      Email Address
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="your.email@example.com"
-                      className="field-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-xs font-semibold text-[#111111] mb-1.5">
+                    <label
+                      htmlFor="message"
+                      className="mb-2.5 block text-xs font-semibold tracking-wide text-[#FFFFFF]"
+                    >
                       Message
                     </label>
                     <textarea
                       id="message"
                       name="message"
-                      rows={4}
+                      rows={6}
                       required
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Your message or note..."
-                      className="field-input resize-none"
+                      placeholder="Tell me about your project, opportunity, or idea..."
+                      className="contact-input resize-none"
                     />
                   </div>
 
                   {errorMessage && (
                     <p
                       role="alert"
-                      className="rounded-xl border border-[#F04432] bg-[#F5F5F3] px-3.5 py-2.5 text-xs font-medium text-[#F04432]"
+                      className="border border-[#F04432] px-4 py-3 text-xs font-medium text-[#F04432]"
                     >
                       {errorMessage}
                     </p>
@@ -255,17 +251,17 @@ const Contact = () => {
                   <button
                     type="submit"
                     disabled={isSending}
-                    className="btn-primary w-full disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2.5 bg-[#F04432] px-6 py-4 text-sm font-semibold text-[#FFFFFF] transition-colors duration-200 hover:bg-[#FFFFFF] hover:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F04432] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] disabled:opacity-50 cursor-pointer"
                   >
-                    <span>{isSending ? 'Sending Note...' : 'Send Message'}</span>
-                    {!isSending && <Send size={14} />}
+                    <span>{isSending ? 'Sending Message...' : 'Send Message'}</span>
+                    {!isSending && <Send size={15} />}
                   </button>
                 </form>
               )}
             </AnimatePresence>
           </div>
         </div>
-      </div>
+      </GsapReveal>
     </section>
   );
 };
