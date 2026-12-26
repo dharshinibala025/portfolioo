@@ -7,29 +7,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: {
-          900: 'var(--bg-primary)',
-          800: 'var(--bg-tertiary)',
-          700: 'var(--bg-secondary)',
-        },
-        accent: {
-          500: 'var(--accent)',
-          400: 'var(--accent-light)',
-          300: 'var(--accent-dark)',
-          200: 'var(--accent-light)',
-          600: 'var(--accent-dark)',
-        },
+        canvas: 'var(--bg-primary)',
+        surface: 'var(--bg-secondary)',
+        ink: 'var(--text-primary)',
         muted: 'var(--text-secondary)',
-        primary: 'var(--text-primary)',
-        secondary: 'var(--text-secondary)',
-        borderTheme: 'var(--border)',
+        coral: 'var(--accent)',
+        hairline: 'var(--border)',
+        blackSection: 'var(--black-section)',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
         body: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 0 60px rgba(176, 141, 87, 0.25)',
+        card: '0 10px 30px -12px rgba(17, 17, 17, 0.08)',
       },
       animation: {
         float: 'float 6s ease-in-out infinite',

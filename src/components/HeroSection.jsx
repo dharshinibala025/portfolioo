@@ -1,8 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useOutletContext } from 'react-router-dom';
-import profileCutout from '../assets/profile_bw_cutout.png';
+import profileNew from '../assets/profile_new.jpg';
 
-// Crisp 8-arm coral asterisk matching the reference hero & ticker icons
 const CoralAsterisk = ({ className = 'w-4 h-4' }) => (
   <svg
     viewBox="0 0 32 32"
@@ -20,7 +19,6 @@ const CoralAsterisk = ({ className = 'w-4 h-4' }) => (
   </svg>
 );
 
-// Small 4-point coral sparkle star near the portrait
 const CoralSparkle = ({ className = 'w-4 h-4' }) => (
   <svg
     viewBox="0 0 24 24"
@@ -33,7 +31,6 @@ const CoralSparkle = ({ className = 'w-4 h-4' }) => (
   </svg>
 );
 
-// Hollow coral geometric burst outline positioned behind the portrait
 const CoralGeometricBurst = ({ className = '' }) => (
   <svg
     viewBox="0 0 420 420"
@@ -53,7 +50,6 @@ const CoralGeometricBurst = ({ className = '' }) => (
   </svg>
 );
 
-// 3x4 coral dot grid for top-left & bottom-right corner decorations
 const CoralDotMatrix = ({ className = '' }) => (
   <div className={`grid grid-cols-3 gap-[7px] pointer-events-none ${className}`} aria-hidden="true">
     {Array.from({ length: 12 }).map((_, i) => (
@@ -86,7 +82,6 @@ const HeroSection = () => {
 
   return (
     <div className="relative w-full bg-[#F5F5F3] text-[#111111] min-h-[calc(100vh-76px)] sm:min-h-[calc(100vh-84px)] flex flex-col justify-between overflow-hidden select-none">
-      {/* Top-Left 3x4 Coral Dot Decoration */}
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: introReady ? 1 : 0 }}
@@ -96,7 +91,6 @@ const HeroSection = () => {
         <CoralDotMatrix />
       </motion.div>
 
-      {/* Bottom-Right 3x4 Coral Dot Decoration */}
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: introReady ? 1 : 0 }}
@@ -106,11 +100,8 @@ const HeroSection = () => {
         <CoralDotMatrix />
       </motion.div>
 
-      {/* Main Two-Column Hero Content */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-8 sm:px-14 lg:px-20 pt-4 sm:pt-6 lg:pt-8 pb-2 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        {/* Left Column: Coral Eyebrow, Staggered Bold Uppercase Heading, Tagline, CTAs */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-12 lg:px-20 pt-4 sm:pt-6 lg:pt-8 pb-2 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
         <div className="lg:col-span-7 flex flex-col items-start text-left">
-          {/* Coral dot + horizontal grey line */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
             animate={introReady ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
@@ -121,7 +112,6 @@ const HeroSection = () => {
             <span className="h-[1px] w-20 sm:w-24 bg-[#D8D8D5]" />
           </motion.div>
 
-          {/* Staggered Hero Heading */}
           <h1 className="font-display font-bold uppercase text-[#111111] text-[34px] sm:text-[46px] lg:text-[52px] xl:text-[58px] leading-[1.08] tracking-[-0.02em]">
             <motion.span
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
@@ -158,7 +148,6 @@ const HeroSection = () => {
             </motion.span>
           </h1>
 
-          {/* Tagline: LEARN * BUILD * INNOVATE */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
@@ -172,7 +161,6 @@ const HeroSection = () => {
             <span>INNOVATE</span>
           </motion.div>
 
-          {/* CTA Buttons */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
@@ -184,7 +172,7 @@ const HeroSection = () => {
               onClick={(e) => handleScrollTo(e, 'projects')}
               whileHover={shouldReduceMotion ? undefined : { y: -2 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-              className="inline-flex items-center gap-2.5 bg-[#111111] hover:bg-[#F04432] text-[#FFFFFF] px-6 py-3 rounded-[6px] text-[13px] font-medium transition-colors duration-200 cursor-pointer"
+              className="btn-primary"
             >
               <span>Explore My Work</span>
               <span aria-hidden="true">→</span>
@@ -195,7 +183,7 @@ const HeroSection = () => {
               onClick={(e) => handleScrollTo(e, 'about')}
               whileHover={shouldReduceMotion ? undefined : { y: -2 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-              className="inline-flex items-center gap-2.5 bg-transparent border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF] px-6 py-3 rounded-[6px] text-[13px] font-medium transition-colors duration-200 cursor-pointer"
+              className="btn-outline"
             >
               <span>Know More</span>
               <span aria-hidden="true">↓</span>
@@ -203,10 +191,8 @@ const HeroSection = () => {
           </motion.div>
         </div>
 
-        {/* Right Column: Moderately Sized Complete B&W Portrait (z-20) over Larger Coral Geometric Burst (z-0) */}
         <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end self-center">
-          <div className="relative w-[300px] sm:w-[360px] lg:w-[400px] xl:w-[420px] h-[285px] sm:h-[335px] lg:h-[365px] xl:h-[385px] flex items-end justify-center">
-            {/* Coral Geometric Burst Behind Portrait — wider than portrait so arms frame top & sides clearly */}
+          <div className="relative w-full max-w-[310px] sm:max-w-[380px] lg:max-w-[430px] xl:max-w-[460px] aspect-square flex items-center justify-center">
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
               animate={
@@ -227,12 +213,11 @@ const HeroSection = () => {
                 y: { duration: 7, repeat: Infinity, ease: 'easeInOut' },
                 rotate: { duration: 9, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="absolute inset-0 -translate-y-3 sm:-translate-y-4 flex items-center justify-center pointer-events-none z-0"
+              className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none"
             >
-              <CoralGeometricBurst className="w-[285px] h-[285px] sm:w-[340px] sm:h-[340px] lg:w-[380px] lg:h-[380px] xl:w-[400px] xl:h-[400px]" />
+              <CoralGeometricBurst className="w-full h-full" />
             </motion.div>
 
-            {/* Left Coral 4-point Sparkle Star */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.6 }}
               animate={
@@ -247,12 +232,11 @@ const HeroSection = () => {
                 scale: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' },
                 y: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="absolute left-3 sm:left-4 top-12 sm:top-14 z-10 pointer-events-none"
+              className="absolute left-0 sm:left-2 top-[8%] z-10 pointer-events-none"
             >
               <CoralSparkle className="w-4 h-4 sm:w-5 sm:h-5" />
             </motion.div>
 
-            {/* Right Coral 4-point Sparkle Star */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.6 }}
               animate={
@@ -267,12 +251,11 @@ const HeroSection = () => {
                 scale: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
                 y: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="absolute right-2 sm:right-3 bottom-12 sm:bottom-14 z-10 pointer-events-none"
+              className="absolute right-0 sm:right-2 bottom-[8%] z-10 pointer-events-none"
             >
               <CoralSparkle className="w-4 h-4 sm:w-5 sm:h-5" />
             </motion.div>
 
-            {/* Moderately sized complete B&W portrait (uncropped object-contain) strictly above geometric decorations */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.96 }}
               animate={
@@ -281,19 +264,18 @@ const HeroSection = () => {
                   : { opacity: 0, y: 20, scale: 0.96 }
               }
               transition={{ duration: 0.8, delay: 0.2, ease: textEase }}
-              className="relative z-20 w-[225px] sm:w-[265px] lg:w-[290px] xl:w-[305px] h-[278px] sm:h-[328px] lg:h-[358px] xl:h-[376px] flex items-end justify-center"
+              className="relative z-20 w-[56%] h-[74%] rounded-2xl overflow-hidden border border-[#D8D8D5] bg-[#FFFFFF] shadow-[0_14px_34px_rgba(17,17,17,0.08)]"
             >
               <img
-                src={profileCutout}
+                src={profileNew}
                 alt="Dharshini B"
-                className="w-full h-full object-contain object-bottom grayscale contrast-105 block"
+                className="w-full h-full object-cover object-[50%_38%] grayscale contrast-[1.06] block"
               />
             </motion.div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Diagonal Black Ticker Bar (Fully visible below portrait, Right-to-Left Continuous Marquee) */}
       <div className="relative z-30 w-[112%] -ml-[6%] mt-4 sm:mt-5 lg:mt-6 mb-7 sm:mb-9 -rotate-[3.2deg] bg-[#111111] py-3 sm:py-3.5 overflow-hidden">
         <motion.div
           animate={shouldReduceMotion ? undefined : { x: ['0%', '-50%'] }}

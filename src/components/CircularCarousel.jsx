@@ -4,7 +4,7 @@ import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform, Vec3 } from
 const TAU = Math.PI * 2;
 
 function hexToRgbArray(hex) {
-  const clean = (hex || '#000000').replace('#', '');
+  const clean = (hex || '#111111').replace('#', '');
   const full =
     clean.length === 3
       ? clean
@@ -137,7 +137,7 @@ const CircularCarousel = ({
   parallax = 0.3,
   stretch = 0.5,
   depthFade = 0.55,
-  fadeColor = '#000000',
+  fadeColor = '#111111',
   innerShade = 0.6,
   cornerRadius = 12,
   captions = false,
@@ -593,18 +593,18 @@ const CircularCarousel = ({
 
       {captions && activeItem && (
         <div className="pt-3 pb-1 flex flex-col items-center text-center px-4 shrink-0">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#A87B2C]">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#F04432]">
             <span>{String(activeIndex + 1).padStart(2, '0')}</span>
-            <span className="text-[#D4CCBC]">/</span>
+            <span className="text-[#777777]">/</span>
             <span>{String(safeItems.length).padStart(2, '0')}</span>
           </div>
           {activeItem.title && (
-            <h4 className="mt-1 font-serif-display text-lg sm:text-xl font-bold text-[#171717]">
+            <h4 className="mt-1 font-display text-lg sm:text-xl font-bold text-[#111111]">
               {activeItem.title}
             </h4>
           )}
           {activeItem.subtitle && (
-            <p className="mt-0.5 text-xs sm:text-sm text-[#6B6B6B] max-w-md">
+            <p className="mt-0.5 text-xs sm:text-sm text-[#777777] max-w-md">
               {activeItem.subtitle}
             </p>
           )}

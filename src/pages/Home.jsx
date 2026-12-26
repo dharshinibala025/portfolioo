@@ -1,40 +1,33 @@
 import HeroSection from '../components/HeroSection';
-
-// Detailed Page Components
 import About from './About';
 import Projects from './Projects';
 import Skills from './Skills';
 import Contact from './Contact';
 
-const Home = () => {
-  return (
-    <div className="w-full space-y-16 lg:space-y-24">
-      {/* 1. Full-Bleed Home / Hero Section */}
-      <section id="home" className="w-full">
-        <HeroSection />
+const Home = () => (
+  <div className="w-full bg-[#F5F5F3]">
+    <section id="home" className="w-full">
+      <HeroSection />
+    </section>
+
+    <section id="about" className="w-full">
+      <About />
+    </section>
+
+    <div className="section-shell space-y-24 lg:space-y-32 py-20 lg:py-28">
+      <section id="projects" className="w-full">
+        <Projects />
       </section>
 
-      {/* 2. Full-Bleed About Section */}
-      <section id="about" className="w-full min-h-[85vh] flex flex-col justify-center">
-        <About />
+      <section id="skills" className="w-full pt-20 lg:pt-24 border-t border-[#D8D8D5]">
+        <Skills />
       </section>
 
-      {/* 3. Detailed Screen Sections Container */}
-      <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20 space-y-20 lg:space-y-32">
-        <section id="projects" className="w-full min-h-[80vh] flex flex-col justify-center pt-8">
-          <Projects />
-        </section>
-
-        <section id="skills" className="w-full min-h-[80vh] flex flex-col justify-center pt-8">
-          <Skills />
-        </section>
-
-        <section id="contact" className="w-full min-h-[80vh] flex flex-col justify-center pt-8">
-          <Contact />
-        </section>
-      </div>
+      <section id="contact" className="w-full pt-20 lg:pt-24 border-t border-[#D8D8D5]">
+        <Contact />
+      </section>
     </div>
-  );
-};
+  </div>
+);
 
 export default Home;

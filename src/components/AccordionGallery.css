@@ -1,9 +1,9 @@
 .accordion-gallery {
-  --ag-accent: #B8893D;
-  --ag-overlay: #12100E;
-  --ag-text: #FAF8F3;
-  --ag-gap: 14px;
-  --ag-radius: 24px;
+  --ag-accent: #F04432;
+  --ag-overlay: #111111;
+  --ag-text: #FFFFFF;
+  --ag-gap: 12px;
+  --ag-radius: 16px;
   --ag-media-size: 360px;
 
   display: flex;
@@ -32,23 +32,20 @@
   outline: none;
   transform-style: preserve-3d;
   transform-origin: center center;
-  background: #181512;
-  box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111111;
+  box-shadow: 0 14px 40px -18px rgba(17, 17, 17, 0.3);
+  border: 1px solid #D8D8D5;
   will-change: flex-grow, transform;
   -webkit-tap-highlight-color: transparent;
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .ag-panel--active {
-  border-color: rgba(184, 137, 61, 0.6);
-  box-shadow: 0 20px 50px -15px rgba(184, 137, 61, 0.25);
+  border-color: #F04432;
 }
 
 .ag-panel:focus-visible {
-  box-shadow:
-    0 0 0 2px var(--ag-accent),
-    0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 0 2px #F04432;
 }
 
 .ag-panel__frame {
@@ -88,9 +85,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--ag-overlay) 88%, transparent) 100%),
-    color-mix(in srgb, var(--ag-overlay) calc(var(--ag-dim, 0.35) * 100%), transparent);
+  background: rgba(17, 17, 17, var(--ag-dim, 0.35));
 }
 
 .ag-panel__label {
@@ -119,7 +114,6 @@
   border-radius: 4px;
   background: var(--ag-accent);
   opacity: 0;
-  box-shadow: 0 0 14px color-mix(in srgb, var(--ag-accent) 70%, transparent);
 }
 
 .ag-panel__text {
@@ -132,16 +126,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
   opacity: 0;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 14px rgba(17, 17, 17, 0.7);
 }
 
 .ag-panel__desc {
-  color: #D1D5DB;
-  font-size: 0.9rem;
+  color: #FFFFFF;
+  opacity: 0;
+  font-size: 0.875rem;
   line-height: 1.5;
   margin-top: 4px;
   max-width: 460px;
-  opacity: 0;
   pointer-events: auto;
 }
 
@@ -160,13 +154,29 @@
     perspective: none;
     height: auto !important;
   }
+
   .ag-panel {
-    min-height: 140px;
+    min-height: 300px;
     transform: none !important;
   }
+
   .accordion-gallery .ag-panel__media {
     width: 100%;
-    height: var(--ag-media-size);
+    height: 100%;
+    filter: grayscale(0) !important;
+  }
+
+  .ag-panel__label > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ag-panel__overlay {
+    background: rgba(17, 17, 17, 0.56);
+  }
+
+  .ag-panel__desc {
+    color: #FFFFFF;
   }
 }
 

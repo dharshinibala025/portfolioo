@@ -15,19 +15,15 @@ const MainLayout = ({ introReady = true }) => {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#F5F5F3] text-[#111111]">
-      {/* Clean Background */}
       <AnimatedBackground />
 
       <div className="relative z-10 flex min-h-screen flex-col">
-        {/* Top Header Nav */}
         <NavBar isVisible={isNavVisible} introReady={introReady} />
 
-        {/* Main Content Area */}
-        <main className="flex-1 pb-16 pt-[76px] sm:pt-[84px]">
+        <main id="main-content" className="flex-1 pt-[76px] sm:pt-[84px]">
           <Outlet context={{ introReady }} />
         </main>
 
-        {/* Footer */}
         <Footer />
       </div>
     </div>
