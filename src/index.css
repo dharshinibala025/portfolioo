@@ -75,7 +75,7 @@ body {
   }
 
   .contact-input {
-    @apply w-full border border-[#FFFFFF]/25 bg-[#FFFFFF]/[0.03] px-4 py-3.5 text-sm text-[#FFFFFF] placeholder-[#FFFFFF]/50 transition-colors duration-200 focus:border-[#F04432] focus:outline-none focus:ring-1 focus:ring-[#F04432];
+    @apply w-full rounded-[3px] border border-[#666666]/60 bg-transparent px-3.5 text-sm text-[#FFFFFF] placeholder-[#FFFFFF]/50 transition-colors duration-200 hover:border-[#FFFFFF]/50 focus:border-[#F04432] focus:outline-none focus:ring-1 focus:ring-[#F04432];
   }
 }
 
